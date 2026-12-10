@@ -99,7 +99,7 @@ def corpus_from_profile(profile) -> CorpusProfile | None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from company.profile import load_profile      # import différé : ce module reste utilisable sans le paquet company
+    from company.profile import load_profile  # import différé : ce module reste utilisable sans le paquet company
 
     parser = argparse.ArgumentParser(prog="python -m knowledge.strategy", description="Stratégie documentaire d'un pack d'entreprise.")
     parser.add_argument("profile", nargs="?", help="identifiant ou chemin d'un YAML (défaut : COMPANY_PROFILE, sinon novatel)")
