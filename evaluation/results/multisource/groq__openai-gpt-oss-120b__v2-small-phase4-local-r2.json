@@ -1,0 +1,273 @@
+[
+  {
+    "id": "ms-01",
+    "category": "documents",
+    "question": "Quel est le MTBF de la référence REF-0002 d'après sa fiche technique ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-local-r2",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      197000.0
+    ],
+    "routing_ok": false,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "**MTBF de la référence REF‑0002**\n\n- **197 000 heures** – indiqué comme *MTBF (Mean Time Between Failures) garanti* dans la fiche technique REF‑0002 (document **DOC‑DS‑REF‑0002**, page 1, extrait « Fiabilité MTBF garanti : 197000 heures »).  \n\n**Sources**  \n- **Document** : DOC‑DS‑REF‑0002, p. 1.  \n- **Base de données** : la table *products* ne comporte aucune colonne relative au MTBF ; aucune valeur n’est disponible dans ce référentiel.\n\n**Incohérence / limite**  \n- La base de données ne fournit pas de donnée MTBF pour REF‑0002, alors que le document indique clairement une valeur de 197 000 heures. Ainsi, le seul chiffre fiable provient du document technique.",
+    "agents": [
+      "database",
+      "document"
+    ],
+    "plan_sources": [
+      "docs_datasheets",
+      "pg_products"
+    ],
+    "references": [
+      "DOC-DS-REF-0002"
+    ],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 4,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 30.9,
+    "error": null
+  },
+  {
+    "id": "ms-02",
+    "category": "documents",
+    "question": "Dans la politique d'achats, à partir de quel montant une commande requiert-elle l'approbation de la Direction des Achats, et au-delà de combien de jours une livraison est-elle considérée en retard ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-local-r2",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      10000.0,
+      5.0
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": false,
+    "task_completed": true,
+    "answer": "**Réponse :**  \n\n- **Montant déclenchant l’approbation de la Direction des Achats** : **plus de 10 000 EUR**.  \n- **Délai à partir duquel une livraison est considérée en retard** : **au‑delà de 5 jours** par rapport à la date prévue.\n\n**Source** : *Politique d’achats – version 3* (document **DOC-POL-ACHATS-V3**, page 1). Le texte indique :  \n« Une commande supérieure à **10000 EUR** requiert l'approbation de la Direction des Achats.  \nUne livraison est considérée en retard au **beyond 5 jours** par rapport à la date prévue. »\n\nCes dispositions sont en vigueur à la date de référence du 1 decembre 2026 (le document ne comporte pas de dates de validité spécifiques, il est donc considéré comme le version actuelle).\n\n⚠ Vérification des sources : citations non retrouvées dans les documents lus : Une commande supérieure à **10000 EUR** requiert l'approbation de la Direction d.",
+    "agents": [
+      "document"
+    ],
+    "plan_sources": [
+      "docs_policies"
+    ],
+    "references": [
+      "DOC-POL-ACHATS-V3",
+      "DOC-POL-ACHATS-V3"
+    ],
+    "critic_ok": false,
+    "warnings": [],
+    "n_tools": 3,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 57.8,
+    "error": null
+  },
+  {
+    "id": "ms-03",
+    "category": "documents",
+    "question": "Quelle note et quel classement le rapport d'audit 2026 du fournisseur SUP-000 donne-t-il ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-local-r2",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      87.0,
+      "B"
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "Le rapport d’audit 2026 du fournisseur **SUP‑000** indique :\n\n- **Note d’audit :** **87 / 100** (extrait : « Score qualité | 0,839 Note d’audit | 87/100 »).  \n- **Classement du fournisseur :** **B** (extrait : « Classement du fournisseur : B (note 87/100) »).\n\n*Sources :* Document **DOC‑AUD‑2026‑SUP‑000** – extrait de la section « Rapport d’audit fournisseur – Veltrion Networks » pour la note, et de la section « Conclusion » pour le classement.",
+    "agents": [
+      "document"
+    ],
+    "plan_sources": [
+      "docs_audits"
+    ],
+    "references": [
+      "DOC-AUD-2026-SUP-000",
+      "DOC-AUD-2026-SUP-001",
+      "DOC-AUD-2026-SUP-002",
+      "DOC-AUD-2026-SUP-003",
+      "DOC-AUD-2026-SUP-006",
+      "DOC-AUD-2026-SUP-007",
+      "DOC-AUD-2026-SUP-008",
+      "DOC-AUD-2026-SUP-010",
+      "DOC-AUD-2026-SUP-011",
+      "DOC-BUD-2026",
+      "DOC-AUD-2025-SUP-004",
+      "DOC-AUD-2025-SUP-005",
+      "DOC-AUD-2025-SUP-009",
+      "DOC-DS-REF-0121",
+      "DOC-CTR-2025-002",
+      "DOC-DS-REF-0022",
+      "DOC-DS-REF-0042",
+      "DOC-DS-REF-0056",
+      "DOC-DS-REF-0058",
+      "DOC-DS-REF-0059",
+      "DOC-AUD-2026-SUP-000",
+      "DOC-AUD-2026-SUP-000"
+    ],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 7,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 93.8,
+    "error": null
+  },
+  {
+    "id": "ms-04",
+    "category": "erp",
+    "question": "Combien de commandes de l'ERP ont un retard d'au moins 15 jours, tous statuts confondus ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-local-r2",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      459.0
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "Il y a **459 commandes** dans l’ERP dont le retard (late_days) est d’au moins 15 jours, tous statuts confondus (requête `late_days_min=15&status=all` sur l’endpoint **erp_purchase_orders**).\n\nLimites : Résultat ERP partiel : seule une page a été lue (voir `total`) ; les totaux calculés à la main sont à confirmer.",
+    "agents": [
+      "erp"
+    ],
+    "plan_sources": [
+      "erp_purchase_orders"
+    ],
+    "references": [
+      "erp_purchase_orders"
+    ],
+    "critic_ok": true,
+    "warnings": [
+      "Résultat ERP partiel : seule une page a été lue (voir `total`) ; les totaux calculés à la main sont à confirmer."
+    ],
+    "n_tools": 1,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 2.3,
+    "error": null
+  },
+  {
+    "id": "ms-05",
+    "category": "erp",
+    "question": "Combien de factures du fournisseur SUP-001 sont en retard de paiement (overdue) dans l'ERP, et pour quel montant total ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-local-r2",
+    "correct": false,
+    "missing": [
+      141016.1
+    ],
+    "expected": [
+      6.0,
+      141016.1
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "**Factures en retard (overdue) du fournisseur SUP‑001**  \n- Nombre : **6** (voir `total` de l’appel `erp_list_invoices`).  \n\nLe montant total de ces factures dépasse le seuil de 5 lignes, donc le calcul exact doit être effectué par l’agent d’analyse (ou via une requête d’agrégation côté ERP).  \n\n*Endpoint utilisé* : `erp_list_invoices` avec les filtres `payment_status=overdue` et `supplier_id=SUP-001`.\n\n⚠ Vérification : ces chiffres n'apparaissent dans aucun résultat d'outil et sont à confirmer : 5.\n\nLimites : Résultat ERP partiel : seule une page a été lue (voir `total`) ; les totaux calculés à la main sont à confirmer.",
+    "agents": [
+      "erp"
+    ],
+    "plan_sources": [
+      "erp_invoices"
+    ],
+    "references": [
+      "erp_invoices"
+    ],
+    "critic_ok": false,
+    "warnings": [
+      "Résultat ERP partiel : seule une page a été lue (voir `total`) ; les totaux calculés à la main sont à confirmer."
+    ],
+    "n_tools": 1,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 7.5,
+    "error": null
+  },
+  {
+    "id": "ms-06",
+    "category": "sql+documents",
+    "question": "Quelle pénalité de retard par semaine prévoit le contrat actuellement en vigueur du fournisseur SUP-001 ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-local-r2",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      1.5
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "Le contrat en vigueur pour le fournisseur **SUP‑001** (celui dont la période couvre la date de référence 2026‑12‑01) indique une pénalité de retard de **1,5 % par semaine**.\n\n**Filtrage appliqué** : seules les lignes dont `start_date` ≤ 2026‑12‑01 et `end_date` ≥ 2026‑12‑01 ont été retenues, afin de sélectionner le contrat actif à la date actuelle.\n\n**Requête SQL utilisée** :\n\n```sql\nSELECT contract_id,\n       supplier_id,\n       start_date,\n       end_date,\n       late_penalty_pct_per_week,\n       status\nFROM contracts\nWHERE supplier_id = 'SUP-001'\n  AND start_date <= DATE '2026-12-01'\n  AND end_date   >= DATE '2026-12-01';\n```\n\nRésultat : `late_penalty_pct_per_week = 1.50`.",
+    "agents": [
+      "database"
+    ],
+    "plan_sources": [
+      "pg_contracts"
+    ],
+    "references": [
+      "pg_contracts"
+    ],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 2,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 5.6,
+    "error": null
+  },
+  {
+    "id": "ms-07",
+    "category": "sql+documents",
+    "question": "Pour la référence REF-0009, quelle substitution validée est documentée dans les procédures, et quelle quantité du produit de substitution est en stock au total ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-local-r2",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      108.0,
+      "REF-0147"
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "**Substitution validée pour la référence REF‑0009**  \n- Produit de substitution : **REF‑0147** (désigné dans la procédure SUB‑000 sous le nom *ENB‑4G‑5143*).  \n  - *Source : document `DOC‑SUB‑000` (procédure de substitution).*\n\n**Quantité du produit de substitution (REF‑0147) en stock**  \n- Quantité totale : **108** unités.  \n- Quantité disponible (hors réservations) : **106** unités.  \n  - *Source : base de données (`product_substitutions` + `inventory`).*\n\n**Incohérence / limite**  \n- Le document `DOC‑SUB‑000` ne comporte aucun relevé d’inventaire pour REF‑0147 ; aucune information de stock n’a pu être extraite des documents consultés.  \n- La seule donnée disponible sur les stocks provient de la base de données, qui indique 108 unités au total (106 unités disponibles).  \n\n**Interprétation**  \n- La substitution REF‑0009 → REF‑0147 est bien documentée dans la procédure.  \n- En l’absence de données d’inventaire dans les documents, on se fie aux chiffres de la base de données pour connaître le stock actuel du produit de substitution.",
+    "agents": [
+      "database",
+      "document"
+    ],
+    "plan_sources": [
+      "docs_substitution_procedures",
+      "pg_inventory",
+      "pg_product_substitutions"
+    ],
+    "references": [
+      "pg_product_substitutions",
+      "pg_inventory",
+      "DOC-DS-REF-0009",
+      "DOC-SUB-000"
+    ],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 12,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 154.7,
+    "error": null
+  }
+]

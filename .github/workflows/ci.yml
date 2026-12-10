@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [master, "develop/**"]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: smartdb
+          POSTGRES_PASSWORD: smartdb
+          POSTGRES_DB: telecom
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U smartdb -d telecom"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    # Pas de clé LLM : les tests qui appellent le modèle sont ignorés (tests/conftest.py).
+    env:
+      POSTGRES_URL: postgresql://smartdb:smartdb@localhost:5432/telecom
+      POSTGRES_READONLY_URL: postgresql://agent_ro:agent_ro_pw@localhost:5432/telecom
+      MINIO_ENDPOINT: http://localhost:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Installer les dépendances
+        run: uv sync --locked
+
+      - name: Style (ruff)
+        run: uvx ruff check .
+
+      - name: Démarrer MinIO
+        run: |
+          docker run -d --name minio -p 9000:9000 \
+            -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin \
+            scnd/minio-mirror:RELEASE.2025-09-07T16-13-09Z server /data
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:9000/minio/health/live && exit 0
+            sleep 2
+          done
+          docker logs minio
+          exit 1
+
+      - name: Créer le schéma PostgreSQL (migrations) et le compte lecture seule
+        run: |
+          psql "$POSTGRES_URL" -v ON_ERROR_STOP=1 -f data/sql/001_base.sql
+          psql "$POSTGRES_URL" -v ON_ERROR_STOP=1 -f data/sql/002_novatel.sql
+          psql "$POSTGRES_URL" -v ON_ERROR_STOP=1 -f data/create_readonly_role.sql
+
+      - name: Générer NovaTel (seed 42, échelle small), charger PostgreSQL, envoyer MinIO, régénérer le catalogue
+        run: uv run python -m data.novatel --scale small --load --upload --catalog
+
+      - name: Le catalogue versionné doit être à jour
+        run: git diff --exit-code data/catalog.json
+
+      - name: "Tests (dont tests/mcp, vrais serveurs MCP Streamable HTTP, pannes, sécurité SQL)"
+        run: uv run python -m pytest tests -q
+
+      - name: Architecture distribuée, hors Docker (ERP + 5 serveurs MCP en processus séparés + contrôle de bout en bout)
+        env:
+          MCP_AUTH_TOKEN: ci-token
+          MCP_TRANSPORT: http
+          MCP_HOST: 127.0.0.1
+          ERP_DATA_DIR: data/generated/novatel/erp
+        run: |
+          uv run uvicorn erp_api.app:app --port 8100 > erp.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf http://127.0.0.1:8100/health && break; sleep 1; done
+          for s in database storage analytics sharepoint erp; do uv run python -m mcp_servers.${s}_server > mcp-$s.log 2>&1 & done
+          for p in 8001 8002 8003 8005 8006; do
+            for i in $(seq 1 40); do curl -sf http://127.0.0.1:$p/health && break; sleep 1; done
+          done
+          uv run python -m mcp_clients.smoke
+
+      - name: Journaux des serveurs MCP (en cas d'échec)
+        if: failure()
+        run: tail -n 40 mcp-*.log erp.log || true
+
+  docker-stack:
+    # Pile complète Docker Compose (échelle tiny) : 5 conteneurs MCP indépendants, ports internes, contrôle depuis le backend.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NOVATEL_SCALE: tiny
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Démarrer la pile
+        run: |
+          docker compose up --build -d
+          for i in $(seq 1 120); do
+            [ "$(docker compose ps backend --format '{{.Health}}')" = healthy ] && [ "$(docker compose ps frontend --format '{{.State}}')" = running ] && exit 0
+            sleep 5
+          done
+          echo "la pile n'est pas devenue saine à temps"; docker compose ps; exit 1
+
+      - name: Les ports MCP ne sont pas publiés sur l'hôte
+        run: |
+          ! curl -sf --max-time 3 http://localhost:8001/health
+          docker compose ps --format '{{.Service}} {{.Ports}}' | grep -E '^mcp-' | grep -v -E '0\.0\.0\.0:|:::' | wc -l | grep -q 5
+
+      - name: Contrôle de bout en bout depuis le backend (santé, outils, appels réels, refus SQL)
+        run: docker compose exec -T backend python -m mcp_clients.smoke
+
+      - name: Le Data Explorer répond
+        run: curl -sf http://localhost:8501/_stcore/health
+
+      - name: Journaux (en cas d'échec)
+        if: failure()
+        run: docker compose logs --tail 60
+
+      - name: Arrêt
+        if: always()
+        run: docker compose down -v

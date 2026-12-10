@@ -1,0 +1,249 @@
+[
+  {
+    "id": "ms-01",
+    "category": "documents",
+    "question": "Quel est le MTBF de la référence REF-0002 d'après sa fiche technique ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-final-d-local",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      197000.0
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "Le MTBF (Mean Time Between Failures) indiqué pour la référence **REF‑0002** est **197 000 heures**.\n\n- Source : *Fiche technique REF‑0002* (document ID DOC‑DS‑REF‑0002), page 1, section « Fiabilité » : « MTBF garanti : 197000 heures »【.../read_document_section】.",
+    "agents": [
+      "document"
+    ],
+    "plan_sources": [
+      "docs_datasheets"
+    ],
+    "references": [
+      "DOC-DS-REF-0002",
+      "DOC-DS-REF-0002"
+    ],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 2,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 3.7,
+    "error": null,
+    "tokens": {
+      "calls": 4,
+      "prompt": 9299,
+      "completion": 720,
+      "total": 10019
+    },
+    "commit": "52113ef (modifications non commitées)"
+  },
+  {
+    "id": "ms-02",
+    "category": "documents",
+    "question": "Dans la politique d'achats, à partir de quel montant une commande requiert-elle l'approbation de la Direction des Achats, et au-delà de combien de jours une livraison est-elle considérée en retard ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-final-d-local",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      10000.0,
+      5.0
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": false,
+    "task_completed": true,
+    "answer": "**Réponse :**  \n\n- **Montant déclenchant l’approbation de la Direction des Achats** : toute commande **supérieure à 10 000 EUR**.  \n- **Délai à partir duquel une livraison est considérée en retard** : **plus de 5 jours** après la date prévue de livraison.  \n\n**Sources**  \n\n- *Politique d’achats v3* (document ID : **DOC-POL-ACHATS-V3**, page 1) :  \n  - « Une commande supérieure à **10000 EUR** requiert l'approbation de la Direction des Achats. »  \n  - « Une livraison est considérée en retard au‑beyond **5 jours** par rapport à la date prévue. »\n\nCes dispositions sont en vigueur à la date de référence du 1 decembre 2026 (document valide sans dates de validité spécifiques).\n\n⚠ Vérification des sources : citations non retrouvées dans les documents lus : Une livraison est considérée en retard au‑beyond **5 jours** par rapport à la da.",
+    "agents": [
+      "document"
+    ],
+    "plan_sources": [
+      "docs_policies"
+    ],
+    "references": [
+      "DOC-POL-ACHATS-V3",
+      "DOC-POL-ACHATS-V3"
+    ],
+    "critic_ok": false,
+    "warnings": [],
+    "n_tools": 3,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 15.7,
+    "error": null,
+    "tokens": {
+      "calls": 5,
+      "prompt": 11391,
+      "completion": 778,
+      "total": 12169
+    },
+    "commit": "52113ef (modifications non commitées)"
+  },
+  {
+    "id": "ms-03",
+    "category": "documents",
+    "question": "Quelle note et quel classement le rapport d'audit 2026 du fournisseur SUP-000 donne-t-il ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-final-d-local",
+    "correct": false,
+    "missing": [
+      87.0
+    ],
+    "expected": [
+      87.0,
+      "B"
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": false,
+    "task_completed": true,
+    "answer": "Après les recherches effectuées :\n\n- Aucun document de type **audit** n’a été trouvé dans la collection **docs_audits** pour le fournisseur **SUP‑000** (ni en cherchant par identifiant, ni par mots‑clés « 2026 », ni en listant le contenu de la bibliothèque).  \n- Aucun résultat n’a été retourné par les appels `search_documents`, `find_documents_by_entity` ou `list_documents`.\n\n**Conclusion**  \nJe ne dispose d’aucune information provenant d’un rapport d’audit 2026 du fournisseur SUP‑000, et je ne peux donc pas fournir la note ni le classement qui y seraient indiqués. Si vous avez d’autres références (numéro de document, version précise, autre bibliothèque), je pourrai relancer la recherche avec ces éléments.",
+    "agents": [
+      "document"
+    ],
+    "plan_sources": [
+      "docs_audits"
+    ],
+    "references": [],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 8,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 66.8,
+    "error": null,
+    "tokens": {
+      "calls": 10,
+      "prompt": 19190,
+      "completion": 1484,
+      "total": 20674
+    },
+    "commit": "52113ef (modifications non commitées)"
+  },
+  {
+    "id": "ms-04",
+    "category": "erp",
+    "question": "Combien de commandes de l'ERP ont un retard d'au moins 15 jours, tous statuts confondus ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-final-d-local",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      459.0
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "Il y a **459 commandes** dans l’ERP dont le retard (late_days) est d’au moins 15 jours, tous statuts confondus (requête `late_days_min=15&status=all`).\n\nLimites : Résultat ERP partiel : seule une page a été lue (voir `total`) ; les totaux calculés à la main sont à confirmer.",
+    "agents": [
+      "erp"
+    ],
+    "plan_sources": [
+      "erp_purchase_orders"
+    ],
+    "references": [
+      "erp_purchase_orders"
+    ],
+    "critic_ok": true,
+    "warnings": [
+      "Résultat ERP partiel : seule une page a été lue (voir `total`) ; les totaux calculés à la main sont à confirmer."
+    ],
+    "n_tools": 1,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 4.8,
+    "error": null,
+    "tokens": {
+      "calls": 3,
+      "prompt": 6264,
+      "completion": 403,
+      "total": 6667
+    },
+    "commit": "52113ef (modifications non commitées)"
+  },
+  {
+    "id": "ms-05",
+    "category": "erp",
+    "question": "Combien de factures du fournisseur SUP-001 sont en retard de paiement (overdue) dans l'ERP, et pour quel montant total ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-final-d-local",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      6.0,
+      141016.1
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "**Factures en retard du fournisseur SUP‑001**  \n- Nombre de factures : **6** (total indiqué par le champ `total`).  \n- Montant total facturé : **141 016,10 EUR** (champ `totals.amount`).  \n\nSource : appel `erp_list_invoices` avec les filtres `payment_status=overdue` et `supplier_id=SUP-001` (endpoint `/erp/v1/invoices`).",
+    "agents": [
+      "erp"
+    ],
+    "plan_sources": [
+      "erp_invoices"
+    ],
+    "references": [
+      "erp_invoices"
+    ],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 1,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 35.9,
+    "error": null,
+    "tokens": {
+      "calls": 3,
+      "prompt": 6861,
+      "completion": 679,
+      "total": 7540
+    },
+    "commit": "52113ef (modifications non commitées)"
+  },
+  {
+    "id": "ms-06",
+    "category": "sql+documents",
+    "question": "Quelle pénalité de retard par semaine prévoit le contrat actuellement en vigueur du fournisseur SUP-001 ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-final-d-local",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      1.5
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "Le contrat actuellement en vigueur du fournisseur **SUP‑001** (celui dont la période couvre la date de référence 2026‑12‑01) prévoit une pénalité de retard de **1,50 % par semaine**.\n\n**Requête SQL utilisée**  \n```sql\nSELECT contract_id, late_penalty_pct_per_week\nFROM contracts\nWHERE supplier_id = 'SUP-001'\n  AND status = 'active'\n  AND start_date <= DATE '2026-12-01'\n  AND end_date   >= DATE '2026-12-01';\n```",
+    "agents": [
+      "database"
+    ],
+    "plan_sources": [
+      "pg_contracts"
+    ],
+    "references": [
+      "pg_contracts"
+    ],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 3,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 23.8,
+    "error": null,
+    "tokens": {
+      "calls": 5,
+      "prompt": 8340,
+      "completion": 733,
+      "total": 9073
+    },
+    "commit": "52113ef (modifications non commitées)"
+  }
+]

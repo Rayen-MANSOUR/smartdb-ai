@@ -1,0 +1,5 @@
+# Fins de ligne identiques sur Windows, Linux et dans Docker/CI : évite les avertissements LF/CRLF.
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.xlsx binary

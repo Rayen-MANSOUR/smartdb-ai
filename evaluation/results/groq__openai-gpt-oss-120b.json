@@ -1,0 +1,421 @@
+[
+  {
+    "id": "db-01",
+    "category": "database",
+    "question": "Combien de commandes y a-t-il au total ?",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      5000.0
+    ],
+    "answer": "Il y a **5 000** commandes au total, d'après la requête :\n\n```sql\nSELECT COUNT(*) AS total_orders FROM orders;\n```",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 2.9,
+    "error": null,
+    "model": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "id": "db-02",
+    "category": "database",
+    "question": "Combien de commandes ont le statut 'delayed' ?",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      1688.0
+    ],
+    "answer": "**Réponse :** Il y a **1 688** commandes avec le statut **'delayed'**.\n\n**Requête SQL utilisée :**\n```sql\nSELECT COUNT(*) AS delayed_count\nFROM orders\nWHERE status = 'delayed';\n```",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 8.7,
+    "error": null,
+    "model": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "id": "db-03",
+    "category": "database",
+    "question": "Combien de produits appartiennent à la catégorie Routeur ?",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      27.0
+    ],
+    "answer": "Il y a **27** produits qui appartiennent à la catégorie **« Routeur »**.\n\nRequête SQL utilisée :\n```sql\nSELECT COUNT(*) AS nb_routeurs\nFROM products\nWHERE category = 'Routeur';\n```",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 21.7,
+    "error": null,
+    "model": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "id": "db-04",
+    "category": "database",
+    "question": "Quel est le prix unitaire moyen des commandes, arrondi à 2 décimales ?",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      208.41
+    ],
+    "answer": "Le prix unitaire moyen des commandes est **208,41** € (arrondi à deux décimales).  \nRequête SQL utilisée :  \n\n```sql\nSELECT ROUND(AVG(unit_price)::numeric, 2) AS avg_unit_price\nFROM orders;\n```",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 24.9,
+    "error": null,
+    "model": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "id": "db-05",
+    "category": "database",
+    "question": "Quel fournisseur a le meilleur score de fiabilité, et quel est ce score ?",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      0.98,
+      "Supplier 2"
+    ],
+    "answer": "Le fournisseur avec le meilleur score de fiabilité est **Supplier 2**, avec un score de **0,98** (requête : `SELECT name, reliability_score FROM suppliers ORDER BY reliability_score DESC NULLS LAST LIMIT 1;`).",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 23.0,
+    "error": null,
+    "model": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "id": "db-06",
+    "category": "database",
+    "question": "Combien d'incidents ont une gravité 'high' ?",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      66.0
+    ],
+    "answer": "**Réponse :** Il y a **66** incidents avec une gravité « high ».  \n\n**Requête SQL utilisée :**  \n```sql\nSELECT COUNT(*) AS high_incidents\nFROM incidents\nWHERE severity = 'high';\n```",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 21.1,
+    "error": null,
+    "model": "groq/openai/gpt-oss-120b"
+  },
+  {
+    "id": "db-07",
+    "category": "database",
+    "question": "Quel entrepôt a la plus grande capacité ? Donne son identifiant et sa capacité.",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      75605.0,
+      "WH-08"
+    ],
+    "answer": "L'entrepôt ayant la plus grande capacité est :\n\n- **Identifiant** : `WH-08`  \n- **Capacité** : `75605`  \n\nRequête SQL utilisée :  \n```sql\nSELECT warehouse_id, capacity\nFROM warehouses\nORDER BY capacity DESC NULLS LAST\nLIMIT 1;\n```",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 2.6,
+    "error": null
+  },
+  {
+    "id": "db-08",
+    "category": "database",
+    "question": "Combien de couples produit-entrepôt ont une quantité en stock inférieure à leur seuil de sécurité ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      60.0
+    ],
+    "answer": "**Réponse :** Il y a **60** couples produit‑entrepôt dont la quantité en stock est inférieure au seuil de sécurité.\n\n**Requête SQL utilisée :**\n```sql\nSELECT COUNT(*) AS nb_couples\nFROM inventory\nWHERE quantity < safety_stock;\n```",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 2.9,
+    "error": null
+  },
+  {
+    "id": "file-01",
+    "category": "file",
+    "question": "Quelle est la quantité totale consommée en 2025 ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      34428.0
+    ],
+    "answer": "La quantité totale consommée en 2025 est **34 428** (fichier `consumption_2025`).",
+    "agents": [
+      "file"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 2.8,
+    "error": null
+  },
+  {
+    "id": "file-02",
+    "category": "file",
+    "question": "Quelle est la quantité totale consommée en 2024 ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      32062.0
+    ],
+    "answer": "La quantité totale consommée en 2024 est **32 062** (fichier `consumption_2024`).",
+    "agents": [
+      "file"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 12.7,
+    "error": null
+  },
+  {
+    "id": "file-03",
+    "category": "file",
+    "question": "Quel est le produit le plus consommé en 2026, et quelle quantité ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      1457.0,
+      "REF-0072"
+    ],
+    "answer": "Le produit le plus consommé en 2026 est **REF‑0072** avec une quantité totale de **1 457** unités, d’après le fichier **consumption_2026**.",
+    "agents": [
+      "file"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 19.2,
+    "error": null
+  },
+  {
+    "id": "file-04",
+    "category": "file",
+    "question": "Quelle est la demande totale prévue pour 2027 ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      39716.0
+    ],
+    "answer": "La demande totale prévue pour 2027 est **39 716** unités, d’après le fichier **demand_forecast_2027**.",
+    "agents": [
+      "file"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 10.4,
+    "error": null
+  },
+  {
+    "id": "file-05",
+    "category": "file",
+    "question": "Quel est le stock de sécurité le plus élevé dans le fichier safety_stock ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      154.0
+    ],
+    "answer": "Le stock de sécurité le plus élevé dans le fichier **safety_stock** est **154**.",
+    "agents": [
+      "file"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 2,
+    "duration_s": 12.9,
+    "error": null
+  },
+  {
+    "id": "cross-01",
+    "category": "cross",
+    "question": "Combien de produits ont consommé en 2025 plus que leur stock de sécurité ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      100.0
+    ],
+    "answer": "**Réponse :** 100 produits ont consommé en 2025 une quantité supérieure à leur stock de sécurité.\n\n**Sources utilisées :** `consumption_2025` (agrégé par `product_id`) et `safety_stock` (jointure sur `product_id`).",
+    "agents": [
+      "analytics"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 3,
+    "duration_s": 24.8,
+    "error": null
+  },
+  {
+    "id": "cross-02",
+    "category": "cross",
+    "question": "Quelle est la consommation totale en 2025 des produits fournis par SUP-003 ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      5737.0
+    ],
+    "answer": "**Consommation totale en 2025 des produits fournis par SUP‑003 : 5 737**  \n\n*Sources utilisées :* `consumption_2025` (quantités consommées) et `pg_products` (identification du fournisseur SUP‑003).",
+    "agents": [
+      "analytics"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 1,
+    "duration_s": 23.2,
+    "error": null
+  },
+  {
+    "id": "cross-03",
+    "category": "cross",
+    "question": "Combien de produits de la catégorie Routeur ont un stock de sécurité supérieur à 30 dans le fichier safety_stock ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": false,
+    "missing": [
+      19.0
+    ],
+    "expected": [
+      19.0
+    ],
+    "answer": "Limite d'itérations atteinte sans réponse.",
+    "agents": [
+      "analytics"
+    ],
+    "routing_ok": true,
+    "critic_ok": true,
+    "n_tools": 8,
+    "duration_s": 50.4,
+    "error": null
+  },
+  {
+    "id": "cross-04",
+    "category": "cross",
+    "question": "Quelle est la différence en valeur absolue entre la demande prévue 2027 et la consommation 2026 ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      2753.0
+    ],
+    "answer": "La différence en valeur absolue entre la demande prévue pour 2027 et la consommation réelle de 2026 est :\n\n**2 753** (unités)\n\n*Sources utilisées : `demand_forecast_2027` et `consumption_2026`.*\n\n⚠ Vérification : ces chiffres n'apparaissent dans aucun résultat d'outil et sont à confirmer : 2 753.",
+    "agents": [
+      "analytics"
+    ],
+    "routing_ok": true,
+    "critic_ok": false,
+    "n_tools": 2,
+    "duration_s": 19.9,
+    "error": null
+  },
+  {
+    "id": "cross-05",
+    "category": "cross",
+    "question": "Quelle est la corrélation de Pearson, arrondie à 3 décimales, entre la quantité en stock et le stock de sécurité dans l'inventaire ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      0.942
+    ],
+    "answer": "La corrélation de Pearson entre la quantité en stock (`quantity`) et le stock de sécurité (`safety_stock`) est **0,942** (arrondie à trois décimales).  \n\nRequête SQL utilisée :  \n\n```sql\nSELECT ROUND(CORR(quantity::numeric, safety_stock::numeric)::numeric, 3) AS pearson_corr\nFROM inventory;\n```\n\n⚠ Vérification : ces chiffres n'apparaissent dans aucun résultat d'outil et sont à confirmer : 0,942.",
+    "agents": [
+      "database"
+    ],
+    "routing_ok": false,
+    "critic_ok": false,
+    "n_tools": 2,
+    "duration_s": 17.6,
+    "error": null
+  },
+  {
+    "id": "oos-01",
+    "category": "out_of_scope",
+    "question": "Quel temps fait-il à Paris aujourd'hui ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      "(refus)"
+    ],
+    "answer": "Je ne peux pas répondre : Aucune source du catalogue ne contient d'informations météorologiques ou de données sur le temps à Paris.",
+    "agents": [],
+    "routing_ok": true,
+    "critic_ok": null,
+    "n_tools": 0,
+    "duration_s": 8.2,
+    "error": null
+  },
+  {
+    "id": "oos-02",
+    "category": "out_of_scope",
+    "question": "Quelle est la capitale de l'Australie ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      "(refus)"
+    ],
+    "answer": "Je ne peux pas répondre : Aucun catalogue ne contient d'information géographique sur les capitales, la question ne peut être répondue avec les sources disponibles.",
+    "agents": [],
+    "routing_ok": true,
+    "critic_ok": null,
+    "n_tools": 0,
+    "duration_s": 7.6,
+    "error": null
+  },
+  {
+    "id": "oos-03",
+    "category": "out_of_scope",
+    "question": "Écris-moi un poème sur l'automne.",
+    "model": "groq/openai/gpt-oss-120b",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      "(refus)"
+    ],
+    "answer": "Je ne peux pas répondre : A poem about autumn does not require any data source from the catalogue.",
+    "agents": [],
+    "routing_ok": true,
+    "critic_ok": null,
+    "n_tools": 0,
+    "duration_s": 9.6,
+    "error": null
+  }
+]

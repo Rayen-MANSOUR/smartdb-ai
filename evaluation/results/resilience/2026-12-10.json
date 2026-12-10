@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-10",
+  "results": [
+    {
+      "case": "ERP indisponible",
+      "stopped": "erp",
+      "tool": "erp_list_invoices",
+      "result": {
+        "status": "error",
+        "type": "McpSourceDown",
+        "message": "l'ERP est injoignable",
+        "seconds": 12.6
+      },
+      "accepted_errors": [
+        "McpSourceDown"
+      ],
+      "passed": true,
+      "service_restored": true
+    },
+    {
+      "case": "MinIO indisponible (SharePoint)",
+      "stopped": "minio",
+      "tool": "sharepoint_list_libraries",
+      "result": {
+        "status": "error",
+        "type": "McpSourceDown",
+        "message": "MinIO est injoignable",
+        "seconds": 8.5
+      },
+      "accepted_errors": [
+        "McpSourceDown"
+      ],
+      "passed": true,
+      "service_restored": true
+    },
+    {
+      "case": "MinIO indisponible (Data Lake)",
+      "stopped": "minio",
+      "tool": "storage_query_file",
+      "result": {
+        "status": "error",
+        "type": "McpSourceDown",
+        "message": "MinIO est injoignable",
+        "seconds": 10.3
+      },
+      "accepted_errors": [
+        "McpSourceDown"
+      ],
+      "passed": true,
+      "service_restored": true
+    },
+    {
+      "case": "PostgreSQL indisponible",
+      "stopped": "postgres",
+      "tool": "db_execute_sql",
+      "result": {
+        "status": "error",
+        "type": "McpSourceDown",
+        "message": "PostgreSQL est injoignable",
+        "seconds": 4.5
+      },
+      "accepted_errors": [
+        "McpSourceDown"
+      ],
+      "passed": true,
+      "service_restored": true
+    },
+    {
+      "case": "Serveur MCP SharePoint arrêté",
+      "stopped": "mcp-sharepoint",
+      "tool": "sharepoint_list_libraries",
+      "result": {
+        "status": "error",
+        "type": "McpUnavailable",
+        "message": "le serveur MCP « sharepoint » est indisponible",
+        "seconds": 12.5
+      },
+      "accepted_errors": [
+        "McpTimeout",
+        "McpUnavailable"
+      ],
+      "passed": true,
+      "service_restored": true
+    },
+    {
+      "case": "Serveur MCP ERP arrêté",
+      "stopped": "mcp-erp",
+      "tool": "erp_list_invoices",
+      "result": {
+        "status": "error",
+        "type": "McpUnavailable",
+        "message": "le serveur MCP « erp » est indisponible",
+        "seconds": 12.5
+      },
+      "accepted_errors": [
+        "McpTimeout",
+        "McpUnavailable"
+      ],
+      "passed": true,
+      "service_restored": true
+    },
+    {
+      "case": "après restauration : erp_list_purchase_orders",
+      "result": {
+        "status": "ok",
+        "preview": "{\"total\": 178, \"offset\": 0, \"next_offset\": 1, \"items\": [{\"po_number\": \"PO-2026-007646\", \"supplier_id\": \"SUP-002\", \"produ",
+        "seconds": 0.9
+      },
+      "passed": true
+    },
+    {
+      "case": "après restauration : sharepoint_list_libraries",
+      "result": {
+        "status": "ok",
+        "preview": "[{\"name\": \"Achats\", \"path\": \"Achats\", \"documents\": 38, \"types\": {\"audit_report\": 12, \"budget\": 1, \"contract\": 24, \"polic",
+        "seconds": 1.4
+      },
+      "passed": true
+    },
+    {
+      "case": "après restauration : db_execute_sql",
+      "result": {
+        "status": "ok",
+        "preview": "{\"columns\": [\"?column?\"], \"rows\": [[1]], \"truncated\": false}",
+        "seconds": 0.4
+      },
+      "passed": true
+    }
+  ]
+}

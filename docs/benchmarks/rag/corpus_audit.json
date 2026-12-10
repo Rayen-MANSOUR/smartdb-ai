@@ -1,0 +1,115 @@
+{
+  "documents": 186,
+  "errors": [],
+  "total_chars": 102907,
+  "total_tokens_est": 29322,
+  "formats": {
+    "docx": 112,
+    "xlsx": 1,
+    "pdf": 73
+  },
+  "languages": {
+    "fr": 182,
+    "mixte": 4
+  },
+  "manifest_languages": {
+    "fr": 186
+  },
+  "sensitivity": {
+    "confidential": 36,
+    "internal": 150
+  },
+  "with_validity": 123,
+  "with_tables": 13,
+  "injection_flagged": [],
+  "secret_like": [],
+  "empty_unit_docs": [],
+  "tokens_per_doc": {
+    "min": 68,
+    "median": 134,
+    "p95": 320,
+    "max": 454
+  },
+  "by_type": {
+    "audit_report": {
+      "documents": 12,
+      "median_tokens": 96,
+      "max_tokens": 108,
+      "median_units": 3,
+      "unit_kinds": [
+        "section"
+      ],
+      "tables": 12
+    },
+    "budget": {
+      "documents": 1,
+      "median_tokens": 454,
+      "max_tokens": 454,
+      "median_units": 1,
+      "unit_kinds": [
+        "sheet"
+      ],
+      "tables": 1
+    },
+    "contract": {
+      "documents": 24,
+      "median_tokens": 303,
+      "max_tokens": 408,
+      "median_units": 1,
+      "unit_kinds": [
+        "page"
+      ],
+      "tables": 0
+    },
+    "datasheet": {
+      "documents": 48,
+      "median_tokens": 173,
+      "max_tokens": 191,
+      "median_units": 1,
+      "unit_kinds": [
+        "page"
+      ],
+      "tables": 0
+    },
+    "maintenance_procedure": {
+      "documents": 12,
+      "median_tokens": 71,
+      "max_tokens": 72,
+      "median_units": 3,
+      "unit_kinds": [
+        "section"
+      ],
+      "tables": 0
+    },
+    "policy": {
+      "documents": 1,
+      "median_tokens": 122,
+      "max_tokens": 122,
+      "median_units": 1,
+      "unit_kinds": [
+        "page"
+      ],
+      "tables": 0
+    },
+    "substitution_procedure": {
+      "documents": 87,
+      "median_tokens": 134,
+      "max_tokens": 143,
+      "median_units": 2,
+      "unit_kinds": [
+        "section"
+      ],
+      "tables": 0
+    },
+    "supply_procedure": {
+      "documents": 1,
+      "median_tokens": 68,
+      "max_tokens": 68,
+      "median_units": 1,
+      "unit_kinds": [
+        "section"
+      ],
+      "tables": 0
+    }
+  }
+}

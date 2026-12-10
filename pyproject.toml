@@ -1,0 +1,65 @@
+[project]
+name = "smartdb-ai"
+version = "0.1.0"
+description = "Plateforme multi-agents d'analyse de données d'entreprise (LangGraph, MCP, Text-to-SQL)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3>=1.44.19",
+    "duckdb>=2.0.1",
+    "fastapi>=0.165.2",
+    "fastmcp>=4.2.7",
+    "httpx>=0.29.0",
+    "langgraph>=1.2.25",
+    "numpy>=2.4.6",
+    "openai>=3.65.0",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pydantic>=2.0",
+    "psycopg[binary]>=3.3.9",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6",
+    "sqlglot>=30.38.0",
+    "streamlit>=1.68.0",
+    "uvicorn[standard]>=0.55.0",
+    "qdrant-client>=1.20.0",
+    "onnxruntime>=1.32.0",
+    "tokenizers>=0.23.3",
+    "huggingface-hub>=2.7.0",
+]
+
+[project.scripts]
+smartdb-ai = "smartdb_ai:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+datagen = [
+    "fpdf2>=2.9.0",
+    "pypdf>=7.3.0",
+    "python-docx>=1.2.0",
+]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 140
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Gabarits de documents : phrases françaises longues, plus lisibles non coupées.
+"data/novatel/documents.py" = ["E501"]
+"data/novatel/catalog.py" = ["E501"]
+"data/novatel/quality.py" = ["E501"]
+"evaluation/multisource_truth.py" = ["E501"]   # définitions de scénarios : une question par bloc
+
+[tool.uv]
+# Le groupe datagen (génération/lecture de documents) est installé par défaut avec dev : nécessaire aux tests de données.
+default-groups = ["dev", "datagen"]

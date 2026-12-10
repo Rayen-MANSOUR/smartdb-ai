@@ -1,0 +1,71 @@
+[
+  {
+    "id": "ms-01",
+    "category": "documents",
+    "question": "Quel est le MTBF de la référence REF-0002 d'après sa fiche technique ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      197000.0
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "Le MTBF (Mean Time Between Failures) indiqué pour la référence **REF‑0002** dans sa fiche technique est **197 000 heures**【DOC-DS-REF-0002, page 1, extrait « Fiabilité MTBF garanti : 197000 heures »】.",
+    "agents": [
+      "document"
+    ],
+    "plan_sources": [
+      "docs_datasheets"
+    ],
+    "references": [
+      "DOC-DS-REF-0002",
+      "DOC-DS-REF-0002"
+    ],
+    "critic_ok": true,
+    "warnings": [],
+    "n_tools": 2,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 2.9,
+    "error": null
+  },
+  {
+    "id": "ms-04",
+    "category": "erp",
+    "question": "Combien de commandes de l'ERP ont un retard d'au moins 15 jours, tous statuts confondus ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      459.0
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": true,
+    "task_completed": true,
+    "answer": "Il y a **459 commandes** dans l’ERP dont le retard (late_days) est d’au moins 15 jours, tous statuts confondus (résultat de l’appel `erp_list_purchase_orders` avec le filtre `late_days_min=15` et `status=all`).\n\nLimites : Résultat ERP partiel : seule une page a été lue (voir `total`) ; les totaux calculés à la main sont à confirmer.",
+    "agents": [
+      "erp"
+    ],
+    "plan_sources": [
+      "erp_purchase_orders"
+    ],
+    "references": [
+      "erp_purchase_orders"
+    ],
+    "critic_ok": true,
+    "warnings": [
+      "Résultat ERP partiel : seule une page a été lue (voir `total`) ; les totaux calculés à la main sont à confirmer."
+    ],
+    "n_tools": 1,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 7.9,
+    "error": null
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "source_id": "pg_employees",
+    "name": "employees",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "acme.public.employees",
+    "domain": "rh",
+    "description": "Salariés : service, poste, date d'embauche, statut",
+    "columns": ["employee_id", "department_id", "first_name", "last_name", "job_title", "hire_date", "status"],
+    "join_keys": ["employee_id", "department_id"],
+    "queryable": true,
+    "mcp_server": "database",
+    "as_of": "2025-12-31"
+  },
+  {
+    "source_id": "pg_departments",
+    "name": "departments",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "acme.public.departments",
+    "domain": "rh",
+    "description": "Services de l'entreprise : nom, responsable, centre de coûts",
+    "columns": ["department_id", "name", "manager_id", "cost_center"],
+    "join_keys": ["department_id", "employee_id"],
+    "queryable": true,
+    "mcp_server": "database",
+    "as_of": "2025-12-31"
+  },
+  {
+    "source_id": "pg_leave_requests",
+    "name": "leave_requests",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "acme.public.leave_requests",
+    "domain": "rh",
+    "description": "Demandes de congé : salarié, type, période, nombre de jours, statut de la demande",
+    "columns": ["leave_id", "employee_id", "leave_type", "start_date", "end_date", "days", "status"],
+    "join_keys": ["leave_id", "employee_id"],
+    "queryable": true,
+    "mcp_server": "database",
+    "as_of": "2025-12-31"
+  },
+  {
+    "source_id": "absences_2025",
+    "name": "absences_2025.csv",
+    "type": "csv",
+    "storage": "minio",
+    "location": "datalake/rh/absences_2025.csv",
+    "domain": "rh",
+    "description": "Absences constatées en 2025 par salarié et par jour : type d'absence et nombre d'heures",
+    "columns": ["employee_id", "date", "absence_type", "hours"],
+    "join_keys": ["employee_id"],
+    "queryable": true,
+    "mcp_server": "storage",
+    "as_of": "2025-12-31"
+  },
+  {
+    "source_id": "docs_hr_policies",
+    "name": "docs_hr_policies",
+    "type": "document_collection",
+    "storage": "sharepoint",
+    "location": "sharepoint/RH/Politiques",
+    "domain": "rh",
+    "description": "Politiques RH en PDF : congés, télétravail, absences, règles par service",
+    "columns": [],
+    "join_keys": ["department_id"],
+    "queryable": true,
+    "mcp_server": "sharepoint",
+    "as_of": "2025-12-31"
+  }
+]

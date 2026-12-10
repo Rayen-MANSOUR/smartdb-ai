@@ -1,0 +1,43 @@
+[
+  {
+    "id": "ms-01",
+    "category": "documents",
+    "question": "Quel est le MTBF de la référence REF-0002 d'après sa fiche technique ?",
+    "model": "groq/openai/gpt-oss-120b",
+    "data": "v2-small-phase4-final-local",
+    "correct": true,
+    "missing": [],
+    "expected": [
+      197000.0
+    ],
+    "routing_ok": true,
+    "source_ok": true,
+    "citation_ok": false,
+    "task_completed": true,
+    "answer": "Le **MTBF (Mean Time Between Failures)** indiqué dans la fiche technique de la référence **REF‑0002** est :\n\n- **197 000 heures** – « Fiabilité MTBF garanti : 197 000 heures » (document : *Fiche technique REF‑0002*, page 1)【{\"source\":\"sharepoint_find_in_document\",\"document_id\":\"DOC-DS-REF-0002\",\"page\":1,\"snippet\":\"Fiabilité MTBF garanti : 197000 heures\"}】.\n\n⚠ Vérification des sources : citations non retrouvées dans les documents lus : sharepoint_find_in_document.",
+    "agents": [
+      "document"
+    ],
+    "plan_sources": [
+      "docs_datasheets"
+    ],
+    "references": [
+      "DOC-DS-REF-0002",
+      "DOC-DS-REF-0002"
+    ],
+    "critic_ok": false,
+    "warnings": [],
+    "n_tools": 2,
+    "n_tool_errors": 0,
+    "transport": "local",
+    "duration_s": 14.8,
+    "error": null,
+    "tokens": {
+      "calls": 4,
+      "prompt": 8688,
+      "completion": 866,
+      "total": 9554
+    },
+    "commit": "10e0293"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "tag": "v2-small-phase4-final-c",
+  "commit": "89c8aed",
+  "model": "groq/openai/gpt-oss-120b",
+  "started": "2026-12-10",
+  "stages": {
+    "multisource": {
+      "done": 12,
+      "expected": 12,
+      "complete": true,
+      "updated": "2026-12-10"
+    },
+    "injection": {
+      "done": 4,
+      "expected": 4,
+      "complete": true,
+      "updated": "2026-12-10"
+    }
+  }
+}

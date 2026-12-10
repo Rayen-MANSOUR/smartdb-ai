@@ -1,0 +1,220 @@
+[
+  {
+    "source_id": "consumption_2024",
+    "name": "consumption_2024.csv",
+    "type": "csv",
+    "storage": "minio",
+    "location": "datalake/supply_chain/consumption_2024.csv",
+    "domain": "supply_chain",
+    "description": "Consommation mensuelle réelle par produit en 2024",
+    "columns": [
+      "product_id",
+      "month",
+      "quantity"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "consumption_2025",
+    "name": "consumption_2025.csv",
+    "type": "csv",
+    "storage": "minio",
+    "location": "datalake/supply_chain/consumption_2025.csv",
+    "domain": "supply_chain",
+    "description": "Consommation mensuelle réelle par produit en 2025",
+    "columns": [
+      "product_id",
+      "month",
+      "quantity"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "consumption_2026",
+    "name": "consumption_2026.csv",
+    "type": "csv",
+    "storage": "minio",
+    "location": "datalake/supply_chain/consumption_2026.csv",
+    "domain": "supply_chain",
+    "description": "Consommation mensuelle réelle par produit en 2026",
+    "columns": [
+      "product_id",
+      "month",
+      "quantity"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "demand_forecast_2027",
+    "name": "demand_forecast_2027.xlsx",
+    "type": "excel",
+    "storage": "minio",
+    "location": "datalake/supply_chain/demand_forecast_2027.xlsx",
+    "domain": "supply_chain",
+    "description": "Prévisions mensuelles de consommation par produit pour 2027",
+    "columns": [
+      "product_id",
+      "month",
+      "forecast_quantity"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "safety_stock",
+    "name": "safety_stock.xlsx",
+    "type": "excel",
+    "storage": "minio",
+    "location": "datalake/supply_chain/safety_stock.xlsx",
+    "domain": "supply_chain",
+    "description": "Seuil de stock de sécurité par produit",
+    "columns": [
+      "product_id",
+      "safety_stock"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "pg_incidents",
+    "name": "incidents",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.incidents",
+    "domain": "supply_chain",
+    "description": "Incidents par produit et entrepôt avec niveau de gravité",
+    "columns": [
+      "incident_id",
+      "product_id",
+      "warehouse_id",
+      "incident_date",
+      "severity",
+      "description"
+    ],
+    "join_keys": [
+      "incident_id",
+      "product_id",
+      "warehouse_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "pg_inventory",
+    "name": "inventory",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.inventory",
+    "domain": "supply_chain",
+    "description": "Stock actuel par produit et par entrepôt, avec seuil de sécurité",
+    "columns": [
+      "product_id",
+      "warehouse_id",
+      "quantity",
+      "safety_stock",
+      "updated_at"
+    ],
+    "join_keys": [
+      "product_id",
+      "warehouse_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "pg_orders",
+    "name": "orders",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.orders",
+    "domain": "supply_chain",
+    "description": "Commandes fournisseurs : quantités, prix, statut, dates de livraison prévues et réelles",
+    "columns": [
+      "order_id",
+      "product_id",
+      "supplier_id",
+      "order_date",
+      "quantity",
+      "unit_price",
+      "status",
+      "expected_delivery",
+      "actual_delivery"
+    ],
+    "join_keys": [
+      "order_id",
+      "product_id",
+      "supplier_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "pg_products",
+    "name": "products",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.products",
+    "domain": "supply_chain",
+    "description": "Équipements télécoms : catégorie, coût unitaire, fournisseur, délai d'approvisionnement",
+    "columns": [
+      "product_id",
+      "name",
+      "category",
+      "unit_cost",
+      "supplier_id",
+      "lead_time_days"
+    ],
+    "join_keys": [
+      "product_id",
+      "supplier_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "pg_suppliers",
+    "name": "suppliers",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.suppliers",
+    "domain": "supply_chain",
+    "description": "Fournisseurs : pays et score de fiabilité",
+    "columns": [
+      "supplier_id",
+      "name",
+      "country",
+      "reliability_score"
+    ],
+    "join_keys": [
+      "supplier_id"
+    ],
+    "access": "read_only"
+  },
+  {
+    "source_id": "pg_warehouses",
+    "name": "warehouses",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.warehouses",
+    "domain": "supply_chain",
+    "description": "Entrepôts : ville et capacité",
+    "columns": [
+      "warehouse_id",
+      "city",
+      "capacity"
+    ],
+    "join_keys": [
+      "warehouse_id"
+    ],
+    "access": "read_only"
+  }
+]

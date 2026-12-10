@@ -1,0 +1,18 @@
+# Surcharge OPTIONNELLE pour les campagnes d'évaluation en transport distribué : publie les 5 serveurs MCP sur 127.0.0.1 uniquement,
+# afin que l'évaluation (qui calcule ses vérités depuis l'hôte : PostgreSQL, CSV de l'ERP, manifest) appelle les vrais serveurs
+# Streamable HTTP des conteneurs. Ne pas utiliser en fonctionnement normal (les ports MCP restent internes) :
+#   docker compose -f docker-compose.yml -f docker-compose.eval.yml up -d      # début de campagne
+#   docker compose up -d                                                        # retour à la configuration normale
+services:
+  mcp-database:
+    ports: ["127.0.0.1:8001:8001"]
+  mcp-storage:
+    ports: ["127.0.0.1:8002:8002"]
+  mcp-analytics:
+    ports: ["127.0.0.1:8003:8003"]
+  mcp-sharepoint:
+    ports: ["127.0.0.1:8005:8005"]
+  mcp-erp:
+    ports: ["127.0.0.1:8006:8006"]
+  qdrant:                     # évaluation / ingestion depuis l'hôte (RAG) : URL http://127.0.0.1:6333
+    ports: ["127.0.0.1:6333:6333"]

@@ -1,0 +1,1797 @@
+[
+  {
+    "source_id": "pg_assets",
+    "name": "assets",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.assets",
+    "domain": "maintenance",
+    "description": "Équipements installés sur les sites : produit, numéro de série, firmware, statut",
+    "columns": [
+      "asset_id",
+      "product_id",
+      "site_id",
+      "serial_number",
+      "install_date",
+      "firmware_version",
+      "status"
+    ],
+    "join_keys": [
+      "asset_id",
+      "product_id",
+      "site_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "site_id",
+        "references": "pg_sites.site_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "asset_id": "text",
+      "product_id": "text",
+      "site_id": "text",
+      "serial_number": "text",
+      "install_date": "date",
+      "firmware_version": "text",
+      "status": "text"
+    },
+    "primary_key": [
+      "asset_id"
+    ]
+  },
+  {
+    "source_id": "pg_contract_items",
+    "name": "contract_items",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.contract_items",
+    "domain": "achats",
+    "description": "Prix négociés par contrat et par produit, quantité minimale",
+    "columns": [
+      "contract_id",
+      "product_id",
+      "negotiated_price",
+      "min_qty",
+      "valid_from",
+      "valid_to"
+    ],
+    "join_keys": [
+      "contract_id",
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "contract_id",
+        "references": "pg_contracts.contract_id"
+      },
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "contract_id": "text",
+      "product_id": "text",
+      "negotiated_price": "numeric",
+      "min_qty": "integer",
+      "valid_from": "date",
+      "valid_to": "date"
+    },
+    "primary_key": [
+      "contract_id",
+      "product_id"
+    ]
+  },
+  {
+    "source_id": "pg_contracts",
+    "name": "contracts",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.contracts",
+    "domain": "achats",
+    "description": "Contrats fournisseurs : période, délai de livraison contractuel (SLA), pénalités de retard, Incoterm, statut",
+    "columns": [
+      "contract_id",
+      "supplier_id",
+      "start_date",
+      "end_date",
+      "sla_delivery_days",
+      "late_penalty_pct_per_week",
+      "penalty_cap_pct",
+      "min_order_value",
+      "incoterm",
+      "status",
+      "doc_id"
+    ],
+    "join_keys": [
+      "contract_id",
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "contract_id": "text",
+      "supplier_id": "text",
+      "start_date": "date",
+      "end_date": "date",
+      "sla_delivery_days": "integer",
+      "late_penalty_pct_per_week": "numeric",
+      "penalty_cap_pct": "numeric",
+      "min_order_value": "numeric",
+      "incoterm": "text",
+      "status": "text",
+      "doc_id": "text"
+    },
+    "primary_key": [
+      "contract_id"
+    ]
+  },
+  {
+    "source_id": "pg_failure_codes",
+    "name": "failure_codes",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.failure_codes",
+    "domain": "maintenance",
+    "description": "Codes de panne par famille d'équipements",
+    "columns": [
+      "failure_code",
+      "label",
+      "family_code"
+    ],
+    "join_keys": [
+      "failure_code",
+      "family_code"
+    ],
+    "relations": [
+      {
+        "column": "family_code",
+        "references": "pg_product_families.family_code"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "failure_code": "text",
+      "label": "text",
+      "family_code": "text"
+    },
+    "primary_key": [
+      "failure_code"
+    ]
+  },
+  {
+    "source_id": "pg_incidents",
+    "name": "incidents",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.incidents",
+    "domain": "maintenance",
+    "description": "Incidents : pannes terrain, retards de livraison, défauts qualité, dommages de stock ; gravité et statut",
+    "columns": [
+      "incident_id",
+      "product_id",
+      "warehouse_id",
+      "incident_date",
+      "severity",
+      "description",
+      "incident_type",
+      "status",
+      "closed_date",
+      "wo_id",
+      "asset_id"
+    ],
+    "join_keys": [
+      "asset_id",
+      "product_id",
+      "warehouse_id",
+      "wo_id"
+    ],
+    "relations": [
+      {
+        "column": "asset_id",
+        "references": "pg_assets.asset_id"
+      },
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "warehouse_id",
+        "references": "pg_warehouses.warehouse_id"
+      },
+      {
+        "column": "wo_id",
+        "references": "pg_work_orders.wo_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "incident_id": "bigint",
+      "product_id": "text",
+      "warehouse_id": "text",
+      "incident_date": "date",
+      "severity": "text",
+      "description": "text",
+      "incident_type": "text",
+      "status": "text",
+      "closed_date": "date",
+      "wo_id": "text",
+      "asset_id": "text"
+    },
+    "primary_key": [
+      "incident_id"
+    ]
+  },
+  {
+    "source_id": "pg_inventory",
+    "name": "inventory",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.inventory",
+    "domain": "supply_chain",
+    "description": "Stock actuel par produit et entrepôt : quantité, stock de sécurité, stock réservé, point de commande",
+    "columns": [
+      "product_id",
+      "warehouse_id",
+      "quantity",
+      "safety_stock",
+      "updated_at",
+      "reserved_quantity",
+      "reorder_point"
+    ],
+    "join_keys": [
+      "product_id",
+      "warehouse_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "warehouse_id",
+        "references": "pg_warehouses.warehouse_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "product_id": "text",
+      "warehouse_id": "text",
+      "quantity": "integer",
+      "safety_stock": "integer",
+      "updated_at": "date",
+      "reserved_quantity": "integer",
+      "reorder_point": "integer"
+    },
+    "primary_key": [
+      "product_id",
+      "warehouse_id"
+    ]
+  },
+  {
+    "source_id": "pg_orders",
+    "name": "orders",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.orders",
+    "domain": "achats",
+    "description": "Commandes fournisseurs : quantité, prix, statut (pending, shipped, delivered, delayed, cancelled), dates prévue et réelle",
+    "columns": [
+      "order_id",
+      "product_id",
+      "supplier_id",
+      "order_date",
+      "quantity",
+      "unit_price",
+      "status",
+      "expected_delivery",
+      "actual_delivery",
+      "po_number",
+      "contract_id",
+      "warehouse_id",
+      "currency"
+    ],
+    "join_keys": [
+      "contract_id",
+      "po_number",
+      "product_id",
+      "supplier_id",
+      "warehouse_id"
+    ],
+    "relations": [
+      {
+        "column": "contract_id",
+        "references": "pg_contracts.contract_id"
+      },
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      },
+      {
+        "column": "warehouse_id",
+        "references": "pg_warehouses.warehouse_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Achats",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "order_id": "bigint",
+      "product_id": "text",
+      "supplier_id": "text",
+      "order_date": "date",
+      "quantity": "integer",
+      "unit_price": "numeric",
+      "status": "text",
+      "expected_delivery": "date",
+      "actual_delivery": "date",
+      "po_number": "text",
+      "contract_id": "text",
+      "warehouse_id": "text",
+      "currency": "text"
+    },
+    "primary_key": [
+      "order_id"
+    ]
+  },
+  {
+    "source_id": "pg_product_families",
+    "name": "product_families",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.product_families",
+    "domain": "supply_chain",
+    "description": "Familles d'équipements télécoms (5G, 4G, Fibre, Routeur, Antenne)",
+    "columns": [
+      "family_code",
+      "label",
+      "category",
+      "description"
+    ],
+    "join_keys": [
+      "family_code"
+    ],
+    "relations": [],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "family_code": "text",
+      "label": "text",
+      "category": "text",
+      "description": "text"
+    },
+    "primary_key": [
+      "family_code"
+    ]
+  },
+  {
+    "source_id": "pg_product_substitutions",
+    "name": "product_substitutions",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.product_substitutions",
+    "domain": "maintenance",
+    "description": "Règles de substitution entre produits : compatibilité, conditions, validée ou non",
+    "columns": [
+      "sub_id",
+      "product_id",
+      "substitute_product_id",
+      "compatibility",
+      "conditions",
+      "validated",
+      "valid_from",
+      "doc_id"
+    ],
+    "join_keys": [
+      "product_id",
+      "substitute_product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "substitute_product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "sub_id": "text",
+      "product_id": "text",
+      "substitute_product_id": "text",
+      "compatibility": "text",
+      "conditions": "text",
+      "validated": "boolean",
+      "valid_from": "date",
+      "doc_id": "text"
+    },
+    "primary_key": [
+      "sub_id"
+    ]
+  },
+  {
+    "source_id": "pg_products",
+    "name": "products",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.products",
+    "domain": "supply_chain",
+    "description": "Équipements : catégorie, famille, coût unitaire, fournisseur, délai d'approvisionnement, cycle de vie, criticité",
+    "columns": [
+      "product_id",
+      "name",
+      "category",
+      "unit_cost",
+      "supplier_id",
+      "lead_time_days",
+      "family_code",
+      "mpn",
+      "lifecycle_status",
+      "criticality",
+      "uom"
+    ],
+    "join_keys": [
+      "family_code",
+      "product_id",
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "family_code",
+        "references": "pg_product_families.family_code"
+      },
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "product_id": "text",
+      "name": "text",
+      "category": "text",
+      "unit_cost": "numeric",
+      "supplier_id": "text",
+      "lead_time_days": "integer",
+      "family_code": "text",
+      "mpn": "text",
+      "lifecycle_status": "text",
+      "criticality": "text",
+      "uom": "text"
+    },
+    "primary_key": [
+      "product_id"
+    ]
+  },
+  {
+    "source_id": "pg_sites",
+    "name": "sites",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.sites",
+    "domain": "maintenance",
+    "description": "Sites réseau (pylône, shelter, NRO) : ville, région, date de mise en service",
+    "columns": [
+      "site_id",
+      "city",
+      "region",
+      "kind",
+      "commissioning_date"
+    ],
+    "join_keys": [
+      "site_id"
+    ],
+    "relations": [],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "site_id": "text",
+      "city": "text",
+      "region": "text",
+      "kind": "text",
+      "commissioning_date": "date"
+    },
+    "primary_key": [
+      "site_id"
+    ]
+  },
+  {
+    "source_id": "pg_suppliers",
+    "name": "suppliers",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.suppliers",
+    "domain": "achats",
+    "description": "Fournisseurs : pays, niveau (tier), risque, délais de paiement, score de fiabilité mesuré sur les livraisons",
+    "columns": [
+      "supplier_id",
+      "name",
+      "country",
+      "reliability_score",
+      "tier",
+      "payment_terms_days",
+      "risk_rating",
+      "active"
+    ],
+    "join_keys": [
+      "supplier_id"
+    ],
+    "relations": [],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Achats",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "supplier_id": "text",
+      "name": "text",
+      "country": "text",
+      "reliability_score": "numeric",
+      "tier": "text",
+      "payment_terms_days": "integer",
+      "risk_rating": "text",
+      "active": "boolean"
+    },
+    "primary_key": [
+      "supplier_id"
+    ]
+  },
+  {
+    "source_id": "pg_warehouses",
+    "name": "warehouses",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.warehouses",
+    "domain": "supply_chain",
+    "description": "Entrepôts : ville, région, capacité, type (central ou régional)",
+    "columns": [
+      "warehouse_id",
+      "city",
+      "capacity",
+      "region",
+      "kind"
+    ],
+    "join_keys": [
+      "warehouse_id"
+    ],
+    "relations": [],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "warehouse_id": "text",
+      "city": "text",
+      "capacity": "integer",
+      "region": "text",
+      "kind": "text"
+    },
+    "primary_key": [
+      "warehouse_id"
+    ]
+  },
+  {
+    "source_id": "pg_work_order_parts",
+    "name": "work_order_parts",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.work_order_parts",
+    "domain": "maintenance",
+    "description": "Pièces consommées par intervention, avec l'entrepôt de prélèvement",
+    "columns": [
+      "wo_id",
+      "product_id",
+      "quantity",
+      "warehouse_id"
+    ],
+    "join_keys": [
+      "product_id",
+      "warehouse_id",
+      "wo_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "warehouse_id",
+        "references": "pg_warehouses.warehouse_id"
+      },
+      {
+        "column": "wo_id",
+        "references": "pg_work_orders.wo_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "wo_id": "text",
+      "product_id": "text",
+      "quantity": "integer",
+      "warehouse_id": "text"
+    },
+    "primary_key": [
+      "wo_id",
+      "product_id"
+    ]
+  },
+  {
+    "source_id": "pg_work_orders",
+    "name": "work_orders",
+    "type": "postgres_table",
+    "storage": "postgres",
+    "location": "telecom.public.work_orders",
+    "domain": "maintenance",
+    "description": "Interventions de maintenance préventives et correctives : dates, statut, code de panne, équipe",
+    "columns": [
+      "wo_id",
+      "asset_id",
+      "site_id",
+      "kind",
+      "opened_date",
+      "closed_date",
+      "failure_code",
+      "status",
+      "technician_team"
+    ],
+    "join_keys": [
+      "asset_id",
+      "failure_code",
+      "site_id",
+      "wo_id"
+    ],
+    "relations": [
+      {
+        "column": "asset_id",
+        "references": "pg_assets.asset_id"
+      },
+      {
+        "column": "failure_code",
+        "references": "pg_failure_codes.failure_code"
+      },
+      {
+        "column": "site_id",
+        "references": "pg_sites.site_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "database",
+    "capabilities": [
+      "sql_select",
+      "join",
+      "aggregate"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "column_types": {
+      "wo_id": "text",
+      "asset_id": "text",
+      "site_id": "text",
+      "kind": "text",
+      "opened_date": "date",
+      "closed_date": "date",
+      "failure_code": "text",
+      "status": "text",
+      "technician_team": "text"
+    },
+    "primary_key": [
+      "wo_id"
+    ]
+  },
+  {
+    "source_id": "consumption_2024",
+    "name": "consumption_2024.csv",
+    "type": "csv",
+    "storage": "minio",
+    "location": "datalake/supply_chain/consumption_2024.csv",
+    "domain": "supply_chain",
+    "description": "Consommation mensuelle réelle par produit en 2024",
+    "columns": [
+      "product_id",
+      "month",
+      "quantity"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "consumption_2025",
+    "name": "consumption_2025.csv",
+    "type": "csv",
+    "storage": "minio",
+    "location": "datalake/supply_chain/consumption_2025.csv",
+    "domain": "supply_chain",
+    "description": "Consommation mensuelle réelle par produit en 2025",
+    "columns": [
+      "product_id",
+      "month",
+      "quantity"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "consumption_2026",
+    "name": "consumption_2026.csv",
+    "type": "csv",
+    "storage": "minio",
+    "location": "datalake/supply_chain/consumption_2026.csv",
+    "domain": "supply_chain",
+    "description": "Consommation mensuelle réelle par produit en 2026 (janvier à novembre)",
+    "columns": [
+      "product_id",
+      "month",
+      "quantity"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "demand_forecast_2027",
+    "name": "demand_forecast_2027.xlsx",
+    "type": "excel",
+    "storage": "minio",
+    "location": "datalake/supply_chain/demand_forecast_2027.xlsx",
+    "domain": "supply_chain",
+    "description": "Prévisions mensuelles de consommation par produit pour 2027",
+    "columns": [
+      "product_id",
+      "month",
+      "forecast_quantity"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "safety_stock",
+    "name": "safety_stock.xlsx",
+    "type": "excel",
+    "storage": "minio",
+    "location": "datalake/supply_chain/safety_stock.xlsx",
+    "domain": "supply_chain",
+    "description": "Stock de sécurité par produit (somme des stocks de sécurité de tous les entrepôts)",
+    "columns": [
+      "product_id",
+      "safety_stock"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "consumption_history",
+    "name": "consumption_history.parquet",
+    "type": "parquet",
+    "storage": "minio",
+    "location": "datalake/supply_chain/consumption_history.parquet",
+    "domain": "supply_chain",
+    "description": "Historique 2022-2026 de la consommation mensuelle par produit, source `supply` (approvisionnement) ou `maintenance` (pièces posées)",
+    "columns": [
+      "product_id",
+      "month",
+      "quantity",
+      "source"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "demand_forecast_v2",
+    "name": "demand_forecast_v2.parquet",
+    "type": "parquet",
+    "storage": "minio",
+    "location": "datalake/supply_chain/demand_forecast_v2.parquet",
+    "domain": "supply_chain",
+    "description": "Prévisions 2027 version 2 avec intervalle bas/haut et version du modèle",
+    "columns": [
+      "product_id",
+      "month",
+      "forecast_quantity",
+      "model_version",
+      "lower",
+      "upper"
+    ],
+    "join_keys": [
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "price_history",
+    "name": "price_history.parquet",
+    "type": "parquet",
+    "storage": "minio",
+    "location": "datalake/procurement/price_history.parquet",
+    "domain": "achats",
+    "description": "Prix négocié en vigueur chaque mois, par produit et fournisseur",
+    "columns": [
+      "product_id",
+      "supplier_id",
+      "month",
+      "price"
+    ],
+    "join_keys": [
+      "product_id",
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "supplier_scorecards",
+    "name": "supplier_scorecard_*.xlsx",
+    "type": "excel",
+    "storage": "minio",
+    "location": "datalake/procurement/supplier_scorecard_*.xlsx",
+    "domain": "achats",
+    "description": "Scorecards fournisseurs trimestrielles (2024T1 à 2026T3) : livraisons, taux de livraison à l'heure, défauts, scores",
+    "columns": [
+      "supplier_id",
+      "quarter",
+      "deliveries",
+      "on_time_rate",
+      "defects",
+      "quality_score",
+      "overall_score"
+    ],
+    "join_keys": [
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "multi_file": true
+  },
+  {
+    "source_id": "network_alarms",
+    "name": "network_alarms.parquet",
+    "type": "parquet",
+    "storage": "minio",
+    "location": "datalake/maintenance/network_alarms.parquet",
+    "domain": "maintenance",
+    "description": "Alarmes réseau horodatées par équipement et site (gros volume) ; des rafales précèdent les pannes",
+    "columns": [
+      "alarm_id",
+      "asset_id",
+      "site_id",
+      "ts",
+      "severity",
+      "code"
+    ],
+    "join_keys": [
+      "asset_id",
+      "site_id"
+    ],
+    "relations": [
+      {
+        "column": "asset_id",
+        "references": "pg_assets.asset_id"
+      },
+      {
+        "column": "site_id",
+        "references": "pg_sites.site_id"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "budget_achats_2026",
+    "name": "Budget_achats_2026.xlsx",
+    "type": "excel",
+    "storage": "minio",
+    "location": "sharepoint/Achats/Budget/Budget_achats_2026.xlsx",
+    "domain": "achats",
+    "description": "Budget achats 2026 par famille d'équipements et par trimestre",
+    "columns": [
+      "family_code",
+      "year",
+      "quarter",
+      "budget_eur"
+    ],
+    "join_keys": [
+      "family_code"
+    ],
+    "relations": [
+      {
+        "column": "family_code",
+        "references": "pg_product_families.family_code"
+      }
+    ],
+    "access": "read_only",
+    "queryable": true,
+    "mcp_server": "storage",
+    "capabilities": [
+      "file_query",
+      "aggregate",
+      "cross_source_join"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "docs_contracts",
+    "name": "docs_contracts",
+    "type": "document_collection",
+    "storage": "sharepoint",
+    "location": "sharepoint/Achats/Contrats",
+    "domain": "achats",
+    "description": "Contrats fournisseurs PDF : SLA, pénalités, Incoterm, grille de prix",
+    "columns": [],
+    "join_keys": [
+      "contract_id",
+      "product_id",
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "contract_id",
+        "references": "pg_contracts.contract_id"
+      },
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      }
+    ],
+    "access": "document_search",
+    "queryable": true,
+    "mcp_server": "sharepoint",
+    "capabilities": [
+      "document_search",
+      "document_read",
+      "entity_lookup"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "document_count": 24,
+    "document_formats": [
+      "pdf"
+    ],
+    "entities": [
+      "contract_id",
+      "product_id",
+      "supplier_id"
+    ],
+    "key_facts": [
+      "incoterm",
+      "items",
+      "late_penalty_pct_per_week",
+      "min_order_value",
+      "payment_terms_days",
+      "penalty_cap_pct",
+      "sla_delivery_days",
+      "status",
+      "supplier_id"
+    ]
+  },
+  {
+    "source_id": "docs_audits",
+    "name": "docs_audits",
+    "type": "document_collection",
+    "storage": "sharepoint",
+    "location": "sharepoint/Achats/Audits",
+    "domain": "achats",
+    "description": "Rapports d'audit fournisseurs (Word) : constats, note, classement",
+    "columns": [],
+    "join_keys": [
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      }
+    ],
+    "access": "document_search",
+    "queryable": true,
+    "mcp_server": "sharepoint",
+    "capabilities": [
+      "document_search",
+      "document_read",
+      "entity_lookup"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "document_count": 12,
+    "document_formats": [
+      "docx"
+    ],
+    "entities": [
+      "supplier_id"
+    ],
+    "key_facts": [
+      "audit_date",
+      "audit_score",
+      "defects",
+      "deliveries",
+      "on_time_rate",
+      "quality_score",
+      "rating",
+      "supplier_name_written"
+    ]
+  },
+  {
+    "source_id": "docs_policies",
+    "name": "docs_policies",
+    "type": "document_collection",
+    "storage": "sharepoint",
+    "location": "sharepoint/Achats",
+    "domain": "achats",
+    "description": "Politique d'achats : seuils d'approbation, mono-source, audit, retards",
+    "columns": [],
+    "join_keys": [],
+    "relations": [],
+    "access": "document_search",
+    "queryable": true,
+    "mcp_server": "sharepoint",
+    "capabilities": [
+      "document_search",
+      "document_read",
+      "entity_lookup"
+    ],
+    "owner": "Achats",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "document_count": 1,
+    "document_formats": [
+      "pdf"
+    ],
+    "entities": [],
+    "key_facts": [
+      "late_delivery_threshold_days",
+      "min_suppliers_critical_family",
+      "po_approval_threshold_eur",
+      "safety_stock_months",
+      "single_source_max_share_pct",
+      "supplier_review_months"
+    ]
+  },
+  {
+    "source_id": "docs_datasheets",
+    "name": "docs_datasheets",
+    "type": "document_collection",
+    "storage": "sharepoint",
+    "location": "sharepoint/Maintenance/FichesTechniques",
+    "domain": "maintenance",
+    "description": "Fiches techniques PDF : caractéristiques, MTBF, températures, avis firmware, fin de vie, remplacement recommandé",
+    "columns": [],
+    "join_keys": [
+      "family_code",
+      "product_id",
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "family_code",
+        "references": "pg_product_families.family_code"
+      },
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      }
+    ],
+    "access": "document_search",
+    "queryable": true,
+    "mcp_server": "sharepoint",
+    "capabilities": [
+      "document_search",
+      "document_read",
+      "entity_lookup"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "document_count": 48,
+    "document_formats": [
+      "pdf"
+    ],
+    "entities": [
+      "family_code",
+      "product_id",
+      "supplier_id"
+    ],
+    "key_facts": [
+      "eol_date",
+      "lifecycle_status",
+      "max_temp_c",
+      "min_firmware",
+      "min_temp_c",
+      "mtbf_hours",
+      "recommended_replacement",
+      "warranty_years"
+    ]
+  },
+  {
+    "source_id": "docs_substitution_procedures",
+    "name": "docs_substitution_procedures",
+    "type": "document_collection",
+    "storage": "sharepoint",
+    "location": "sharepoint/Maintenance/Procedures",
+    "domain": "maintenance",
+    "description": "Procédures de substitution validées (Word) : produit remplacé, remplaçant, compatibilité, conditions",
+    "columns": [],
+    "join_keys": [
+      "product_id"
+    ],
+    "relations": [
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "document_search",
+    "queryable": true,
+    "mcp_server": "sharepoint",
+    "capabilities": [
+      "document_search",
+      "document_read",
+      "entity_lookup"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "document_count": 87,
+    "document_formats": [
+      "docx"
+    ],
+    "entities": [
+      "product_id",
+      "sub_id"
+    ],
+    "key_facts": [
+      "compatibility",
+      "conditions",
+      "product_id",
+      "substitute_product_id",
+      "valid_from"
+    ]
+  },
+  {
+    "source_id": "docs_procedures",
+    "name": "docs_procedures",
+    "type": "document_collection",
+    "storage": "sharepoint",
+    "location": "sharepoint/Maintenance/Procedures + SupplyChain/Reglements",
+    "domain": "maintenance",
+    "description": "Procédures de remplacement par famille et procédure de réapprovisionnement",
+    "columns": [],
+    "join_keys": [
+      "family_code"
+    ],
+    "relations": [
+      {
+        "column": "family_code",
+        "references": "pg_product_families.family_code"
+      }
+    ],
+    "access": "document_search",
+    "queryable": true,
+    "mcp_server": "sharepoint",
+    "capabilities": [
+      "document_search",
+      "document_read",
+      "entity_lookup"
+    ],
+    "owner": "Maintenance",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01",
+    "document_count": 13,
+    "document_formats": [
+      "docx"
+    ],
+    "entities": [
+      "family_code"
+    ],
+    "key_facts": [
+      "estimated_duration_hours",
+      "review_frequency_days",
+      "safety_stock_months"
+    ]
+  },
+  {
+    "source_id": "erp_purchase_orders",
+    "name": "erp_purchase_orders",
+    "type": "api",
+    "storage": "erp",
+    "location": "erp://erp/v1/purchase-orders",
+    "domain": "achats",
+    "description": "ERP : commandes avec ETA courante (révisée si l'échéance est dépassée) ; statut delivered + late_days au lieu de delayed",
+    "columns": [
+      "po_number",
+      "supplier_id",
+      "product_id",
+      "quantity",
+      "unit_price",
+      "currency",
+      "order_date",
+      "expected_delivery",
+      "eta",
+      "status",
+      "late_days",
+      "warehouse_id",
+      "contract_id"
+    ],
+    "join_keys": [
+      "contract_id",
+      "po_number",
+      "product_id",
+      "supplier_id",
+      "warehouse_id"
+    ],
+    "relations": [
+      {
+        "column": "po_number",
+        "references": "pg_orders.po_number"
+      },
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      },
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      },
+      {
+        "column": "warehouse_id",
+        "references": "pg_warehouses.warehouse_id"
+      },
+      {
+        "column": "contract_id",
+        "references": "pg_contracts.contract_id"
+      }
+    ],
+    "access": "api_read_only",
+    "queryable": true,
+    "mcp_server": "erp",
+    "capabilities": [
+      "list",
+      "filter",
+      "paginate",
+      "cross_source_join"
+    ],
+    "owner": "Achats",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "erp_shipments",
+    "name": "erp_shipments",
+    "type": "api",
+    "storage": "erp",
+    "location": "erp://erp/v1/shipments",
+    "domain": "supply_chain",
+    "description": "ERP : expéditions (transporteur, suivi, ETA)",
+    "columns": [
+      "shipment_id",
+      "po_number",
+      "carrier",
+      "tracking_number",
+      "shipped_date",
+      "eta",
+      "delivered_date",
+      "status"
+    ],
+    "join_keys": [
+      "po_number"
+    ],
+    "relations": [
+      {
+        "column": "po_number",
+        "references": "pg_orders.po_number"
+      }
+    ],
+    "access": "api_read_only",
+    "queryable": true,
+    "mcp_server": "erp",
+    "capabilities": [
+      "list",
+      "filter",
+      "paginate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "erp_goods_receipts",
+    "name": "erp_goods_receipts",
+    "type": "api",
+    "storage": "erp",
+    "location": "erp://erp/v1/goods-receipts",
+    "domain": "supply_chain",
+    "description": "ERP : réceptions de marchandises (quantités reçues)",
+    "columns": [
+      "receipt_id",
+      "po_number",
+      "warehouse_id",
+      "receipt_date",
+      "quantity_received"
+    ],
+    "join_keys": [
+      "po_number",
+      "warehouse_id"
+    ],
+    "relations": [
+      {
+        "column": "po_number",
+        "references": "pg_orders.po_number"
+      },
+      {
+        "column": "warehouse_id",
+        "references": "pg_warehouses.warehouse_id"
+      }
+    ],
+    "access": "api_read_only",
+    "queryable": true,
+    "mcp_server": "erp",
+    "capabilities": [
+      "list",
+      "filter",
+      "paginate",
+      "cross_source_join"
+    ],
+    "owner": "Supply Chain",
+    "sensitivity": "internal",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "erp_invoices",
+    "name": "erp_invoices",
+    "type": "api",
+    "storage": "erp",
+    "location": "erp://erp/v1/invoices",
+    "domain": "achats",
+    "description": "ERP : factures fournisseurs (quantité et prix facturés, échéance, statut de paiement)",
+    "columns": [
+      "invoice_id",
+      "po_number",
+      "supplier_id",
+      "invoice_date",
+      "quantity_billed",
+      "unit_price_billed",
+      "amount",
+      "currency",
+      "due_date",
+      "payment_status",
+      "paid_date"
+    ],
+    "join_keys": [
+      "po_number",
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "po_number",
+        "references": "pg_orders.po_number"
+      },
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      }
+    ],
+    "access": "api_read_only",
+    "queryable": true,
+    "mcp_server": "erp",
+    "capabilities": [
+      "list",
+      "filter",
+      "paginate",
+      "cross_source_join"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  },
+  {
+    "source_id": "erp_price_lists",
+    "name": "erp_price_lists",
+    "type": "api",
+    "storage": "erp",
+    "location": "erp://erp/v1/price-lists",
+    "domain": "achats",
+    "description": "ERP : prix catalogue en vigueur par fournisseur (contrat actif)",
+    "columns": [
+      "supplier_id",
+      "contract_id",
+      "product_id",
+      "price",
+      "currency",
+      "valid_from",
+      "valid_to"
+    ],
+    "join_keys": [
+      "contract_id",
+      "product_id",
+      "supplier_id"
+    ],
+    "relations": [
+      {
+        "column": "supplier_id",
+        "references": "pg_suppliers.supplier_id"
+      },
+      {
+        "column": "contract_id",
+        "references": "pg_contracts.contract_id"
+      },
+      {
+        "column": "product_id",
+        "references": "pg_products.product_id"
+      }
+    ],
+    "access": "api_read_only",
+    "queryable": true,
+    "mcp_server": "erp",
+    "capabilities": [
+      "list",
+      "filter",
+      "paginate",
+      "cross_source_join"
+    ],
+    "owner": "Achats",
+    "sensitivity": "confidential",
+    "refresh": "static",
+    "as_of": "2026-12-01"
+  }
+]

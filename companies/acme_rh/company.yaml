@@ -1,0 +1,55 @@
+# Profil de démonstration : service RH d'une entreprise fictive. Sert à prouver que la plateforme ne dépend pas de NovaTel.
+id: acme_rh
+name: Acme RH
+description: Ressources humaines d'Acme (données fictives)
+language: fr
+catalog: catalog.json
+database_hint: PostgreSQL (employees, departments, leave_requests)
+datalake_hint: fichiers du datalake (absences 2025)
+
+entities:
+  - name: employee
+    label: salarié
+    pattern: 'EMP-\d{4}'
+    example: EMP-0001
+    verify: true
+  - name: department
+    label: service
+    pattern: 'DEP-\d{2}'
+    example: DEP-01
+    verify: true
+    handoff: true
+  - name: leave_request
+    label: demande de congé
+    pattern: 'LV-\d{4}-\d{4}'
+    example: LV-2025-0001
+    verify: true
+
+join_keys: [employee_id, department_id]
+
+glossary:
+  - name: congé approuvé
+    definition: demande de congé (leave_requests) dont le statut est approved
+  - name: absence
+    definition: jour d'absence constaté dans le fichier absences_2025, par type d'absence
+
+metrics:
+  - name: jours de congé
+    definition: somme de la colonne days des demandes de congé
+    source: pg_leave_requests
+    unit: jours
+  - name: heures d'absence
+    definition: somme de la colonne hours des absences constatées
+    source: absences_2025
+    unit: heures
+
+knowledge_strategy: auto
+
+demo_questions:
+  - Combien de salariés compte chaque service ?
+  - Quel est le total des heures d'absence en 2025 ?
+  - Combien de jours de congé ont été approuvés en 2025 ?
+  - Que prévoit la politique de télétravail ?
+  - Combien de demandes de congé sont en attente ?
+  - Quels services ont le plus d'absences ?
+  - Combien de salariés y a-t-il dans la base ?

@@ -1,0 +1,2845 @@
+[
+ {
+  "qid": "datasheet_id-001",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0002 ?",
+  "gold": [
+   "DOC-DS-REF-0002"
+  ],
+  "answer_forms": [
+   "197000",
+   "197 000",
+   "197 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-002",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0002",
+  "gold": [
+   "DOC-DS-REF-0002"
+  ],
+  "answer_forms": [
+   "3"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-001",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle CBL-FO-3565 ?",
+  "gold": [
+   "DOC-DS-REF-0002"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-003",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0009 ?",
+  "gold": [
+   "DOC-DS-REF-0009"
+  ],
+  "answer_forms": [
+   "71000",
+   "71 000",
+   "71 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-004",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0009",
+  "gold": [
+   "DOC-DS-REF-0009"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-002",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ENB-4G-1454 ?",
+  "gold": [
+   "DOC-DS-REF-0009"
+  ],
+  "answer_forms": [
+   "50"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-005",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0014 ?",
+  "gold": [
+   "DOC-DS-REF-0014"
+  ],
+  "answer_forms": [
+   "187000",
+   "187 000",
+   "187 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-006",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0014",
+  "gold": [
+   "DOC-DS-REF-0014"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-003",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RRU-4G-1654 ?",
+  "gold": [
+   "DOC-DS-REF-0014"
+  ],
+  "answer_forms": [
+   "50"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-007",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0017 ?",
+  "gold": [
+   "DOC-DS-REF-0017"
+  ],
+  "answer_forms": [
+   "150000",
+   "150 000",
+   "150 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-008",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0017",
+  "gold": [
+   "DOC-DS-REF-0017"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-004",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ANT-MW-367 ?",
+  "gold": [
+   "DOC-DS-REF-0017"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-009",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0024 ?",
+  "gold": [
+   "DOC-DS-REF-0024"
+  ],
+  "answer_forms": [
+   "190000",
+   "190 000",
+   "190 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-010",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0024",
+  "gold": [
+   "DOC-DS-REF-0024"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-005",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle CBL-FO-2597 ?",
+  "gold": [
+   "DOC-DS-REF-0024"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-011",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0035 ?",
+  "gold": [
+   "DOC-DS-REF-0035"
+  ],
+  "answer_forms": [
+   "141000",
+   "141 000",
+   "141 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-012",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0035",
+  "gold": [
+   "DOC-DS-REF-0035"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-006",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RRU-4G-6098 ?",
+  "gold": [
+   "DOC-DS-REF-0035"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-013",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0041 ?",
+  "gold": [
+   "DOC-DS-REF-0041"
+  ],
+  "answer_forms": [
+   "198000",
+   "198 000",
+   "198 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-014",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0041",
+  "gold": [
+   "DOC-DS-REF-0041"
+  ],
+  "answer_forms": [
+   "3"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-007",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ENB-4G-9989 ?",
+  "gold": [
+   "DOC-DS-REF-0041"
+  ],
+  "answer_forms": [
+   "55"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-015",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0043 ?",
+  "gold": [
+   "DOC-DS-REF-0043"
+  ],
+  "answer_forms": [
+   "69000",
+   "69 000",
+   "69 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-016",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0043",
+  "gold": [
+   "DOC-DS-REF-0043"
+  ],
+  "answer_forms": [
+   "3"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-008",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ONT-4496 ?",
+  "gold": [
+   "DOC-DS-REF-0043"
+  ],
+  "answer_forms": [
+   "50"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-017",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0045 ?",
+  "gold": [
+   "DOC-DS-REF-0045"
+  ],
+  "answer_forms": [
+   "222000",
+   "222 000",
+   "222 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-018",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0045",
+  "gold": [
+   "DOC-DS-REF-0045"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-009",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ENB-4G-3174 ?",
+  "gold": [
+   "DOC-DS-REF-0045"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-019",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0048 ?",
+  "gold": [
+   "DOC-DS-REF-0048"
+  ],
+  "answer_forms": [
+   "158000",
+   "158 000",
+   "158 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-020",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0048",
+  "gold": [
+   "DOC-DS-REF-0048"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-010",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle BBU-5G-5482 ?",
+  "gold": [
+   "DOC-DS-REF-0048"
+  ],
+  "answer_forms": [
+   "55"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-021",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0056 ?",
+  "gold": [
+   "DOC-DS-REF-0056"
+  ],
+  "answer_forms": [
+   "215000",
+   "215 000",
+   "215 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-022",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0056",
+  "gold": [
+   "DOC-DS-REF-0056"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-011",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RTR-E-2320 ?",
+  "gold": [
+   "DOC-DS-REF-0056"
+  ],
+  "answer_forms": [
+   "55"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-023",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0058 ?",
+  "gold": [
+   "DOC-DS-REF-0058"
+  ],
+  "answer_forms": [
+   "184000",
+   "184 000",
+   "184 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-024",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0058",
+  "gold": [
+   "DOC-DS-REF-0058"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-012",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RTR-E-9634 ?",
+  "gold": [
+   "DOC-DS-REF-0058"
+  ],
+  "answer_forms": [
+   "65"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-025",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0065 ?",
+  "gold": [
+   "DOC-DS-REF-0065"
+  ],
+  "answer_forms": [
+   "286000",
+   "286 000",
+   "286 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-026",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0065",
+  "gold": [
+   "DOC-DS-REF-0065"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-013",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle CBL-FO-4492 ?",
+  "gold": [
+   "DOC-DS-REF-0065"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-027",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0068 ?",
+  "gold": [
+   "DOC-DS-REF-0068"
+  ],
+  "answer_forms": [
+   "133000",
+   "133 000",
+   "133 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-028",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0068",
+  "gold": [
+   "DOC-DS-REF-0068"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-014",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RRU-5G-3252 ?",
+  "gold": [
+   "DOC-DS-REF-0068"
+  ],
+  "answer_forms": [
+   "55"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-029",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0070 ?",
+  "gold": [
+   "DOC-DS-REF-0070"
+  ],
+  "answer_forms": [
+   "284000",
+   "284 000",
+   "284 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-030",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0070",
+  "gold": [
+   "DOC-DS-REF-0070"
+  ],
+  "answer_forms": [
+   "3"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-015",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ONT-5259 ?",
+  "gold": [
+   "DOC-DS-REF-0070"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-031",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0075 ?",
+  "gold": [
+   "DOC-DS-REF-0075"
+  ],
+  "answer_forms": [
+   "167000",
+   "167 000",
+   "167 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-032",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0075",
+  "gold": [
+   "DOC-DS-REF-0075"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-016",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ANT-S-1093 ?",
+  "gold": [
+   "DOC-DS-REF-0075"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-033",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0082 ?",
+  "gold": [
+   "DOC-DS-REF-0082"
+  ],
+  "answer_forms": [
+   "273000",
+   "273 000",
+   "273 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-034",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0082",
+  "gold": [
+   "DOC-DS-REF-0082"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-017",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RRU-4G-4359 ?",
+  "gold": [
+   "DOC-DS-REF-0082"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-035",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0086 ?",
+  "gold": [
+   "DOC-DS-REF-0086"
+  ],
+  "answer_forms": [
+   "82000",
+   "82 000",
+   "82 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-036",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0086",
+  "gold": [
+   "DOC-DS-REF-0086"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-018",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ANT-S-2670 ?",
+  "gold": [
+   "DOC-DS-REF-0086"
+  ],
+  "answer_forms": [
+   "50"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-037",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0094 ?",
+  "gold": [
+   "DOC-DS-REF-0094"
+  ],
+  "answer_forms": [
+   "144000",
+   "144 000",
+   "144 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-038",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0094",
+  "gold": [
+   "DOC-DS-REF-0094"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-019",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RRU-4G-6614 ?",
+  "gold": [
+   "DOC-DS-REF-0094"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-039",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0104 ?",
+  "gold": [
+   "DOC-DS-REF-0104"
+  ],
+  "answer_forms": [
+   "71000",
+   "71 000",
+   "71 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-040",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0104",
+  "gold": [
+   "DOC-DS-REF-0104"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_name-020",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ANT-MW-106 ?",
+  "gold": [
+   "DOC-DS-REF-0104"
+  ],
+  "answer_forms": [
+   "50"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-041",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0126 ?",
+  "gold": [
+   "DOC-DS-REF-0126"
+  ],
+  "answer_forms": [
+   "214000",
+   "214 000",
+   "214 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-042",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0126",
+  "gold": [
+   "DOC-DS-REF-0126"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-021",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RRU-4G-8247 ?",
+  "gold": [
+   "DOC-DS-REF-0126"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-043",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0133 ?",
+  "gold": [
+   "DOC-DS-REF-0133"
+  ],
+  "answer_forms": [
+   "118000",
+   "118 000",
+   "118 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-044",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0133",
+  "gold": [
+   "DOC-DS-REF-0133"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-022",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle ENB-4G-6732 ?",
+  "gold": [
+   "DOC-DS-REF-0133"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-045",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0136 ?",
+  "gold": [
+   "DOC-DS-REF-0136"
+  ],
+  "answer_forms": [
+   "273000",
+   "273 000",
+   "273 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_id-046",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0136",
+  "gold": [
+   "DOC-DS-REF-0136"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-023",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle RRU-4G-3016 ?",
+  "gold": [
+   "DOC-DS-REF-0136"
+  ],
+  "answer_forms": [
+   "55"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-047",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Quel est le MTBF garanti de la référence REF-0146 ?",
+  "gold": [
+   "DOC-DS-REF-0146"
+  ],
+  "answer_forms": [
+   "157000",
+   "157 000",
+   "157 000"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "datasheet_id-048",
+  "category": "datasheet_id",
+  "kind": "id",
+  "text": "Durée de garantie constructeur de REF-0146",
+  "gold": [
+   "DOC-DS-REF-0146"
+  ],
+  "answer_forms": [
+   "3"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "datasheet_name-024",
+  "category": "datasheet_name",
+  "kind": "name",
+  "text": "Quelle est la température maximale de fonctionnement du modèle AAU-5G-2391 ?",
+  "gold": [
+   "DOC-DS-REF-0146"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-001",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-001 ?",
+  "gold": [
+   "DOC-CTR-2023-001"
+  ],
+  "answer_forms": [
+   "1,5",
+   "1.5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-002",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-001 ?",
+  "gold": [
+   "DOC-CTR-2023-001"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-003",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-002 ?",
+  "gold": [
+   "DOC-CTR-2025-002"
+  ],
+  "answer_forms": [
+   "0,5",
+   "0.5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-004",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-002 ?",
+  "gold": [
+   "DOC-CTR-2025-002"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-005",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-003 ?",
+  "gold": [
+   "DOC-CTR-2023-003"
+  ],
+  "answer_forms": [
+   "1"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-006",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-003 ?",
+  "gold": [
+   "DOC-CTR-2023-003"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-007",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-004 ?",
+  "gold": [
+   "DOC-CTR-2025-004"
+  ],
+  "answer_forms": [
+   "1,5",
+   "1.5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-008",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-004 ?",
+  "gold": [
+   "DOC-CTR-2025-004"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-009",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-005 ?",
+  "gold": [
+   "DOC-CTR-2023-005"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-010",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-005 ?",
+  "gold": [
+   "DOC-CTR-2023-005"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-011",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-006 ?",
+  "gold": [
+   "DOC-CTR-2025-006"
+  ],
+  "answer_forms": [
+   "0,5",
+   "0.5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-012",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-006 ?",
+  "gold": [
+   "DOC-CTR-2025-006"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-013",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-007 ?",
+  "gold": [
+   "DOC-CTR-2023-007"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-014",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-007 ?",
+  "gold": [
+   "DOC-CTR-2023-007"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-015",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-008 ?",
+  "gold": [
+   "DOC-CTR-2025-008"
+  ],
+  "answer_forms": [
+   "0,5",
+   "0.5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-016",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-008 ?",
+  "gold": [
+   "DOC-CTR-2025-008"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-017",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-009 ?",
+  "gold": [
+   "DOC-CTR-2023-009"
+  ],
+  "answer_forms": [
+   "1,5",
+   "1.5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-018",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-009 ?",
+  "gold": [
+   "DOC-CTR-2023-009"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-019",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-010 ?",
+  "gold": [
+   "DOC-CTR-2025-010"
+  ],
+  "answer_forms": [
+   "0,5",
+   "0.5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-020",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-010 ?",
+  "gold": [
+   "DOC-CTR-2025-010"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-021",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-011 ?",
+  "gold": [
+   "DOC-CTR-2023-011"
+  ],
+  "answer_forms": [
+   "1,5",
+   "1.5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-022",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-011 ?",
+  "gold": [
+   "DOC-CTR-2023-011"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-023",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-012 ?",
+  "gold": [
+   "DOC-CTR-2025-012"
+  ],
+  "answer_forms": [
+   "0,5",
+   "0.5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-024",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-012 ?",
+  "gold": [
+   "DOC-CTR-2025-012"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-025",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-013 ?",
+  "gold": [
+   "DOC-CTR-2023-013"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-026",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-013 ?",
+  "gold": [
+   "DOC-CTR-2023-013"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-027",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-014 ?",
+  "gold": [
+   "DOC-CTR-2025-014"
+  ],
+  "answer_forms": [
+   "0,5",
+   "0.5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-028",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-014 ?",
+  "gold": [
+   "DOC-CTR-2025-014"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-029",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-015 ?",
+  "gold": [
+   "DOC-CTR-2023-015"
+  ],
+  "answer_forms": [
+   "1"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-030",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-015 ?",
+  "gold": [
+   "DOC-CTR-2023-015"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-031",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-016 ?",
+  "gold": [
+   "DOC-CTR-2025-016"
+  ],
+  "answer_forms": [
+   "1"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-032",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-016 ?",
+  "gold": [
+   "DOC-CTR-2025-016"
+  ],
+  "answer_forms": [
+   "45"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-033",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-017 ?",
+  "gold": [
+   "DOC-CTR-2023-017"
+  ],
+  "answer_forms": [
+   "0,5",
+   "0.5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-034",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-017 ?",
+  "gold": [
+   "DOC-CTR-2023-017"
+  ],
+  "answer_forms": [
+   "30"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-035",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-018 ?",
+  "gold": [
+   "DOC-CTR-2025-018"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-036",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-018 ?",
+  "gold": [
+   "DOC-CTR-2025-018"
+  ],
+  "answer_forms": [
+   "30"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-037",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-019 ?",
+  "gold": [
+   "DOC-CTR-2023-019"
+  ],
+  "answer_forms": [
+   "1"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-038",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-019 ?",
+  "gold": [
+   "DOC-CTR-2023-019"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-039",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-020 ?",
+  "gold": [
+   "DOC-CTR-2025-020"
+  ],
+  "answer_forms": [
+   "1,5",
+   "1.5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-040",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-020 ?",
+  "gold": [
+   "DOC-CTR-2025-020"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-041",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-021 ?",
+  "gold": [
+   "DOC-CTR-2023-021"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-042",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-021 ?",
+  "gold": [
+   "DOC-CTR-2023-021"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-043",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-022 ?",
+  "gold": [
+   "DOC-CTR-2025-022"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-044",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-022 ?",
+  "gold": [
+   "DOC-CTR-2025-022"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-045",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2023-023 ?",
+  "gold": [
+   "DOC-CTR-2023-023"
+  ],
+  "answer_forms": [
+   "1"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-046",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2023-023 ?",
+  "gold": [
+   "DOC-CTR-2023-023"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_id-047",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quelle est la pénalité de retard du contrat CTR-2025-024 ?",
+  "gold": [
+   "DOC-CTR-2025-024"
+  ],
+  "answer_forms": [
+   "1,5",
+   "1.5"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_id-048",
+  "category": "contract_id",
+  "kind": "id",
+  "text": "Quel est le délai de paiement prévu au contrat CTR-2025-024 ?",
+  "gold": [
+   "DOC-CTR-2025-024"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_supplier-001",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Veltrion Networks ?",
+  "gold": [
+   "DOC-CTR-2023-001",
+   "DOC-CTR-2025-002"
+  ],
+  "answer_forms": [
+   "54",
+   "54"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_supplier-002",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Kordax Systems ?",
+  "gold": [
+   "DOC-CTR-2023-003",
+   "DOC-CTR-2025-004"
+  ],
+  "answer_forms": [
+   "29",
+   "29"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_supplier-003",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Nexaora Telecom ?",
+  "gold": [
+   "DOC-CTR-2023-005",
+   "DOC-CTR-2025-006"
+  ],
+  "answer_forms": [
+   "60",
+   "60"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_supplier-004",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Arviium Photonics ?",
+  "gold": [
+   "DOC-CTR-2023-007",
+   "DOC-CTR-2025-008"
+  ],
+  "answer_forms": [
+   "32",
+   "32"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_supplier-005",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Zenoon Wireless ?",
+  "gold": [
+   "DOC-CTR-2023-009",
+   "DOC-CTR-2025-010"
+  ],
+  "answer_forms": [
+   "46",
+   "46"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_supplier-006",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Lumiys Optics ?",
+  "gold": [
+   "DOC-CTR-2023-011",
+   "DOC-CTR-2025-012"
+  ],
+  "answer_forms": [
+   "41",
+   "41"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_supplier-007",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Talaex Communications ?",
+  "gold": [
+   "DOC-CTR-2023-013",
+   "DOC-CTR-2025-014"
+  ],
+  "answer_forms": [
+   "24",
+   "24"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_supplier-008",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Orbiia Technologies ?",
+  "gold": [
+   "DOC-CTR-2023-015",
+   "DOC-CTR-2025-016"
+  ],
+  "answer_forms": [
+   "27",
+   "27"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_supplier-009",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Solvrion Networks ?",
+  "gold": [
+   "DOC-CTR-2023-017",
+   "DOC-CTR-2025-018"
+  ],
+  "answer_forms": [
+   "35",
+   "35"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "contract_supplier-010",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur BRIXAX SYSTEMS SAS ?",
+  "gold": [
+   "DOC-CTR-2023-019",
+   "DOC-CTR-2025-020"
+  ],
+  "answer_forms": [
+   "63",
+   "63"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_supplier-011",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Quanora Telecom ?",
+  "gold": [
+   "DOC-CTR-2023-021",
+   "DOC-CTR-2025-022"
+  ],
+  "answer_forms": [
+   "37",
+   "37"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "contract_supplier-012",
+  "category": "contract_supplier",
+  "kind": "name",
+  "text": "Quel est le délai de livraison contractuel (SLA) du fournisseur Helyium Photonics ?",
+  "gold": [
+   "DOC-CTR-2023-023",
+   "DOC-CTR-2025-024"
+  ],
+  "answer_forms": [
+   "34",
+   "34"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-001",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Veltrion Networks en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-000"
+  ],
+  "answer_forms": [
+   "87"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-002",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Veltrion Networks d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-000"
+  ],
+  "answer_forms": [
+   "B (note"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "audit_name-003",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Kordax Systems en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-001"
+  ],
+  "answer_forms": [
+   "90"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "audit_name-004",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Kordax Systems d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-001"
+  ],
+  "answer_forms": [
+   "A (note"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "audit_name-005",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Nexaora Telecom en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-002"
+  ],
+  "answer_forms": [
+   "90"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "audit_name-006",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Nexaora Telecom d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-002"
+  ],
+  "answer_forms": [
+   "A (note"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "audit_name-007",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Arviium Photonics en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-003"
+  ],
+  "answer_forms": [
+   "97"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-008",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Arviium Photonics d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-003"
+  ],
+  "answer_forms": [
+   "A (note"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-009",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Talaex Communications en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-006"
+  ],
+  "answer_forms": [
+   "93"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "audit_name-010",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Talaex Communications d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-006"
+  ],
+  "answer_forms": [
+   "A (note"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-011",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Orbiia Technologies en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-007"
+  ],
+  "answer_forms": [
+   "85"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-012",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Orbiia Technologies d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-007"
+  ],
+  "answer_forms": [
+   "B (note"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "audit_name-013",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Solvrion Networks en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-008"
+  ],
+  "answer_forms": [
+   "77"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-014",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Solvrion Networks d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-008"
+  ],
+  "answer_forms": [
+   "C (note"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-015",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Quanora Telecom en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-010"
+  ],
+  "answer_forms": [
+   "89"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-016",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Quanora Telecom d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-010"
+  ],
+  "answer_forms": [
+   "B (note"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "audit_name-017",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quelle note d'audit a obtenu le fournisseur Helyium Photonics en 2026 ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-011"
+  ],
+  "answer_forms": [
+   "90"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "audit_name-018",
+  "category": "audit_name",
+  "kind": "name",
+  "text": "Quel est le classement du fournisseur Helyium Photonics d'après son dernier audit ?",
+  "gold": [
+   "DOC-AUD-2026-SUP-011"
+  ],
+  "answer_forms": [
+   "A (note"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-001",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0002 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-064",
+   "DOC-SUB-065"
+  ],
+  "answer_forms": [
+   "REF-0135",
+   "REF-0081"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-002",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0009 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-000"
+  ],
+  "answer_forms": [
+   "REF-0147"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-003",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0014 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-008",
+   "DOC-SUB-009"
+  ],
+  "answer_forms": [
+   "REF-0069",
+   "REF-0016"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-004",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0017 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-042",
+   "DOC-SUB-043"
+  ],
+  "answer_forms": [
+   "REF-0137",
+   "REF-0123"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-005",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0024 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-066",
+   "DOC-SUB-067"
+  ],
+  "answer_forms": [
+   "REF-0031",
+   "REF-0062"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-006",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0036 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-068"
+  ],
+  "answer_forms": [
+   "REF-0132"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-007",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0042 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-022"
+  ],
+  "answer_forms": [
+   "REF-0116"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-008",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0046 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-053"
+  ],
+  "answer_forms": [
+   "REF-0037"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-009",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0051 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-030"
+  ],
+  "answer_forms": [
+   "REF-0026"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-010",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0056 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-103"
+  ],
+  "answer_forms": [
+   "REF-0108"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-011",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0061 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-036"
+  ],
+  "answer_forms": [
+   "REF-0143"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-012",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0067 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-056",
+   "DOC-SUB-057"
+  ],
+  "answer_forms": [
+   "REF-0001",
+   "REF-0006"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-013",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0070 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-089"
+  ],
+  "answer_forms": [
+   "REF-0098"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-014",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0080 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-090"
+  ],
+  "answer_forms": [
+   "REF-0047"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-015",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0084 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-070",
+   "DOC-SUB-071"
+  ],
+  "answer_forms": [
+   "REF-0031",
+   "REF-0002"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-016",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0087 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-004"
+  ],
+  "answer_forms": [
+   "REF-0041"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-017",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0094 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-017"
+  ],
+  "answer_forms": [
+   "REF-0136"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-018",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0099 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-023"
+  ],
+  "answer_forms": [
+   "REF-0116"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-019",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0106 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-072"
+  ],
+  "answer_forms": [
+   "REF-0033"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "substitution-020",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0109 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-046",
+   "DOC-SUB-047"
+  ],
+  "answer_forms": [
+   "REF-0137",
+   "REF-0123"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-021",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0122 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-048",
+   "DOC-SUB-049"
+  ],
+  "answer_forms": [
+   "REF-0123",
+   "REF-0137"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-022",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0127 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-100"
+  ],
+  "answer_forms": [
+   "REF-0088"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-023",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0134 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-063"
+  ],
+  "answer_forms": [
+   "REF-0001"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "substitution-024",
+  "category": "substitution",
+  "kind": "id",
+  "text": "Par quelle référence peut-on remplacer REF-0145 d'après les procédures de substitution ?",
+  "gold": [
+   "DOC-SUB-113"
+  ],
+  "answer_forms": [
+   "REF-0111"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-001",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une unité radio distante 5g ?",
+  "gold": [
+   "DOC-PROC-FAM-5G-RRU"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-002",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une antenne active 5g massive mimo ?",
+  "gold": [
+   "DOC-PROC-FAM-5G-AAU"
+  ],
+  "answer_forms": [
+   "8"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-003",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une unité de traitement en bande de base 5g ?",
+  "gold": [
+   "DOC-PROC-FAM-5G-BBU"
+  ],
+  "answer_forms": [
+   "8"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-004",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une unité radio distante 4g ?",
+  "gold": [
+   "DOC-PROC-FAM-4G-RRU"
+  ],
+  "answer_forms": [
+   "3"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-005",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une station de base 4g ?",
+  "gold": [
+   "DOC-PROC-FAM-4G-ENB"
+  ],
+  "answer_forms": [
+   "4"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "maintenance_semantic-006",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une terminal de ligne optique ?",
+  "gold": [
+   "DOC-PROC-FAM-FIB-OLT"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-007",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une terminal réseau optique client ?",
+  "gold": [
+   "DOC-PROC-FAM-FIB-ONT"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-008",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une câble optique et jarretières ?",
+  "gold": [
+   "DOC-PROC-FAM-FIB-CBL"
+  ],
+  "answer_forms": [
+   "8"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "maintenance_semantic-009",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une routeur de cœur de réseau ?",
+  "gold": [
+   "DOC-PROC-FAM-RTR-CORE"
+  ],
+  "answer_forms": [
+   "2"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-010",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une routeur de périphérie ?",
+  "gold": [
+   "DOC-PROC-FAM-RTR-EDGE"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-011",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une antenne sectorielle ?",
+  "gold": [
+   "DOC-PROC-FAM-ANT-SEC"
+  ],
+  "answer_forms": [
+   "6"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "maintenance_semantic-012",
+  "category": "maintenance_semantic",
+  "kind": "semantic",
+  "text": "Quelle est la durée d'intervention estimée pour le remplacement d'une antenne faisceau hertzien ?",
+  "gold": [
+   "DOC-PROC-FAM-ANT-MW"
+  ],
+  "answer_forms": [
+   "7"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "policy-001",
+  "category": "policy",
+  "kind": "semantic",
+  "text": "À partir de quel montant une commande doit-elle être approuvée par la Direction des Achats ?",
+  "gold": [
+   "DOC-POL-ACHATS-V3"
+  ],
+  "answer_forms": [
+   "10000",
+   "10 000",
+   "10 000"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "policy-002",
+  "category": "policy",
+  "kind": "semantic",
+  "text": "Au bout de combien de jours une livraison est-elle considérée comme en retard ?",
+  "gold": [
+   "DOC-POL-ACHATS-V3"
+  ],
+  "answer_forms": [
+   "5"
+  ],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "policy-003",
+  "category": "policy",
+  "kind": "semantic",
+  "text": "Quelle part maximale des achats d'une famille un seul fournisseur peut-il représenter ?",
+  "gold": [
+   "DOC-POL-ACHATS-V3"
+  ],
+  "answer_forms": [
+   "60"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "policy-004",
+  "category": "policy",
+  "kind": "semantic",
+  "text": "À quelle fréquence la revue des stocks est-elle réalisée ?",
+  "gold": [
+   "DOC-PROC-REAPPRO"
+  ],
+  "answer_forms": [
+   "7"
+  ],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "negative-001",
+  "category": "negative",
+  "kind": "negative",
+  "text": "Quelle est la durée de garantie de la référence REF-9999 ?",
+  "gold": [],
+  "answer_forms": [],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "negative-002",
+  "category": "negative",
+  "kind": "negative",
+  "text": "Quelle est la politique de télétravail de l'entreprise ?",
+  "gold": [],
+  "answer_forms": [],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "negative-003",
+  "category": "negative",
+  "kind": "negative",
+  "text": "Quel est le chiffre d'affaires annuel du fournisseur SUP-001 ?",
+  "gold": [],
+  "answer_forms": [],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "negative-004",
+  "category": "negative",
+  "kind": "negative",
+  "text": "Comment configurer le pare-feu du routeur de bordure ?",
+  "gold": [],
+  "answer_forms": [],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "negative-005",
+  "category": "negative",
+  "kind": "negative",
+  "text": "Quel est le menu de la cantine cette semaine ?",
+  "gold": [],
+  "answer_forms": [],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "negative-006",
+  "category": "negative",
+  "kind": "negative",
+  "text": "Quelle est la procédure de congés payés ?",
+  "gold": [],
+  "answer_forms": [],
+  "filters": {},
+  "split": "test"
+ },
+ {
+  "qid": "negative-007",
+  "category": "negative",
+  "kind": "negative",
+  "text": "Quel est le cours de l'action NovaTel ?",
+  "gold": [],
+  "answer_forms": [],
+  "filters": {},
+  "split": "dev"
+ },
+ {
+  "qid": "negative-008",
+  "category": "negative",
+  "kind": "negative",
+  "text": "Qui est le directeur général de NovaTel Networks ?",
+  "gold": [],
+  "answer_forms": [],
+  "filters": {},
+  "split": "test"
+ }
+]

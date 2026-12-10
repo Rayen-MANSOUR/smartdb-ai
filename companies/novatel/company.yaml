@@ -1,0 +1,77 @@
+# Profil de l'entreprise de référence. Les motifs d'identifiants reprennent exactement ceux qui étaient codés en dur dans
+# agents/critic_agent.py (verify) et agents/supervisor.py (handoff) ; les définitions reprennent celles des prompts des agents.
+id: novatel
+name: NovaTel
+description: Entreprise de télécoms (données synthétiques)
+language: fr
+catalog: data/catalog.json
+database_hint: PostgreSQL (suppliers, warehouses, products, inventory, orders, incidents)
+datalake_hint: fichiers du datalake (consommation 2024-2026, prévisions 2027, stock de sécurité)
+
+entities:
+  - name: supplier
+    label: fournisseur
+    pattern: 'SUP-\d{3}'
+    example: SUP-001
+    verify: true
+    handoff: true
+  - name: product
+    label: produit
+    pattern: 'REF-\d{4}'
+    example: REF-0072
+    verify: true
+    handoff: true
+  - name: contract
+    label: contrat
+    pattern: 'CTR-\d{4}-\d{3}'
+    example: CTR-2023-001
+    verify: true
+    handoff: true
+  - name: purchase_order
+    label: commande
+    pattern: 'PO-\d{4}-\d{6}'
+    example: PO-2025-000123
+    verify: true
+  - name: invoice
+    label: facture
+    pattern: 'INV-\d{4}-\d{6}'
+    example: INV-2025-000123
+    verify: true
+  - name: shipment
+    label: expédition
+    pattern: 'SHP-\d{4}-\d{6}'
+    example: SHP-2025-000123
+    verify: true
+  - name: product_family
+    label: famille de produits
+    pattern: 'FAM-[A-Z0-9]+(?:-[A-Z0-9]+)*'
+    example: FAM-5G-AAU
+    handoff: true
+
+join_keys: [po_number, supplier_id, product_id]
+
+glossary:
+  - name: open
+    definition: statut ERP regroupant les commandes pending et shipped
+  - name: closed
+    definition: statut ERP correspondant aux commandes delivered
+
+metrics:
+  - name: late_days
+    definition: retard en jours
+    source: erp
+    unit: jours
+
+knowledge_strategy: auto
+corpus_audit: docs/benchmarks/rag/corpus_audit.json
+
+# Questions par défaut des commandes `python -m agents.<agent>` ; rang : 0 base de données et superviseur, 1 analyse, 2 fichiers,
+# 3 documents, 4 ERP, 5 découverte, 6 agent ReAct.
+demo_questions:
+  - Quel fournisseur a le plus de produits ?
+  - Quelle est la consommation moyenne 2025 par produit ?
+  - Quelle est la consommation totale en 2024 ?
+  - Quelle pénalité de retard prévoit le contrat du fournisseur SUP-000 ?
+  - Combien de commandes sont en retard de plus de 10 jours ?
+  - Quels fournisseurs ont le plus d'incidents ?
+  - Combien de commandes y a-t-il dans la base ?

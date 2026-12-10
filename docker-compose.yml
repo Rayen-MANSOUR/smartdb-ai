@@ -1,0 +1,210 @@
+# Pile complète SmartDB-AI / NovaTel :  docker compose up --build
+# Architecture MCP distribuée : l'API (agents) appelle les serveurs mcp-database / mcp-storage / mcp-analytics en Streamable HTTP.
+#   Leurs ports (8001-8003, 8005, 8006) restent INTERNES au réseau Docker (non publiés) ; jeton interservices : MCP_AUTH_TOKEN.
+#   interface http://localhost:8501 · API http://localhost:8000/docs · ERP http://localhost:8100/docs · MinIO http://localhost:9001
+# Les clés LLM sont lues dans `.env` (voir `.env.example`). Les ports hôtes se changent avec POSTGRES_PORT, MINIO_PORT, etc.
+
+x-app: &app
+  build: .
+  image: smartdb-ai:latest
+  env_file:
+    - path: .env
+      required: false
+  environment: &app-env
+    # Dans Docker, les services se joignent par leur nom : on écrase les valeurs « localhost » du .env.
+    POSTGRES_URL: postgresql://smartdb:smartdb@postgres:5432/telecom
+    POSTGRES_READONLY_URL: postgresql://agent_ro:agent_ro_pw@postgres:5432/telecom
+    MINIO_ENDPOINT: http://minio:9000
+    MINIO_ACCESS_KEY: minioadmin
+    MINIO_SECRET_KEY: minioadmin
+    ERP_API_KEY: ${ERP_API_KEY:-dev-erp-key}
+    ERP_DATA_DIR: /data/novatel/erp
+    COMPANY_PROFILE: ${COMPANY_PROFILE:-novatel}
+
+x-mcp: &mcp
+  <<: *app
+  env_file: []            # les serveurs MCP n'ont pas besoin des clés LLM
+  restart: unless-stopped
+  environment: &mcp-env
+    <<: *app-env
+    MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:-dev-mcp-token}   # secret de démonstration : à surcharger via .env hors poste local
+    MCP_HOST: 0.0.0.0
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: smartdb
+      POSTGRES_PASSWORD: smartdb
+      POSTGRES_DB: telecom
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Exécutés dans l'ordre alphabétique, uniquement sur un volume vide.
+      - ./data/sql/001_base.sql:/docker-entrypoint-initdb.d/01_base.sql:ro
+      - ./data/sql/002_novatel.sql:/docker-entrypoint-initdb.d/02_novatel.sql:ro
+      - ./data/create_readonly_role.sql:/docker-entrypoint-initdb.d/03_readonly_role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartdb -d telecom"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  minio:
+    image: scnd/minio-mirror:RELEASE.2025-09-07T16-13-09Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports: ["${MINIO_PORT:-9000}:9000", "${MINIO_CONSOLE_PORT:-9001}:9001"]
+    volumes: [miniodata:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/minio/health/live || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Index documentaire (Phase 5) : COMPLÉMENT de MinIO/SharePoint, jamais la source de vérité des documents. Réseau dédié `rag` :
+  # seuls les services qui rejoignent ce réseau (serveur Knowledge, ingestion) l'atteignent ; aucun port n'est publié sur l'hôte.
+  qdrant:
+    image: qdrant/qdrant:${QDRANT_VERSION:-v1.20.0}
+    restart: unless-stopped
+    environment:
+      QDRANT__LOG_LEVEL: ${QDRANT_LOG_LEVEL:-INFO}
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: [qdrant_data:/qdrant/storage]
+    networks: [rag]
+    healthcheck:   # l'image ne contient que bash : requête HTTP /readyz via /dev/tcp
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333 && printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q 200"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Tâche unique : génère les données NovaTel, charge PostgreSQL et MinIO. Ne refait rien si c'est déjà fait (--once).
+  seed:
+    <<: *app
+    command: ["python", "-m", "data.novatel", "--scale", "${NOVATEL_SCALE:-small}", "--out", "/data/novatel", "--load", "--upload", "--once"]
+    volumes: [novatel_data:/data]
+    depends_on:
+      postgres: {condition: service_healthy}
+      minio: {condition: service_healthy}
+    restart: "no"
+
+  erp:
+    <<: *app
+    command: ["uvicorn", "erp_api.app:app", "--host", "0.0.0.0", "--port", "8100"]
+    ports: ["${ERP_PORT:-8100}:8100"]
+    volumes: ["novatel_data:/data:ro"]
+    depends_on:
+      seed: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8100/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  mcp-database:
+    <<: *mcp
+    command: ["python", "-m", "mcp_servers.database_server"]
+    environment: {<<: *mcp-env, MCP_PORT: "8001"}
+    healthcheck: &mcp-health
+      test: ["CMD", "python", "-c", "import os, urllib.request as u; u.urlopen(f'http://localhost:{os.environ[\"MCP_PORT\"]}/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    depends_on:
+      seed: {condition: service_completed_successfully}
+
+  mcp-storage:
+    <<: *mcp
+    command: ["python", "-m", "mcp_servers.storage_server"]
+    environment: {<<: *mcp-env, MCP_PORT: "8002"}
+    healthcheck: *mcp-health
+    depends_on:
+      seed: {condition: service_completed_successfully}
+
+  mcp-analytics:
+    <<: *mcp
+    command: ["python", "-m", "mcp_servers.analytics_server"]
+    environment: {<<: *mcp-env, MCP_PORT: "8003", ERP_API_URL: "http://erp:8100"}   # jeux de données erp_* croisables
+    healthcheck: *mcp-health
+    depends_on:
+      seed: {condition: service_completed_successfully}
+      erp: {condition: service_healthy}
+
+  mcp-sharepoint:
+    <<: *mcp
+    command: ["python", "-m", "mcp_servers.sharepoint_server"]
+    environment: {<<: *mcp-env, MCP_PORT: "8005"}
+    healthcheck: *mcp-health
+    depends_on:
+      seed: {condition: service_completed_successfully}
+
+  mcp-erp:
+    <<: *mcp
+    command: ["python", "-m", "mcp_servers.erp_server"]
+    environment: {<<: *mcp-env, MCP_PORT: "8006", ERP_API_URL: "http://erp:8100"}
+    healthcheck: *mcp-health
+    depends_on:
+      erp: {condition: service_healthy}
+
+  backend:
+    <<: *app
+    command: ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    restart: unless-stopped
+    environment:
+      # Les agents n'accèdent plus aux données : ils appellent les serveurs MCP. Pas d'identifiants de base ici
+      # (on neutralise aussi les valeurs « localhost » éventuellement présentes dans .env).
+      POSTGRES_URL: ""
+      POSTGRES_READONLY_URL: ""
+      MINIO_ENDPOINT: ""
+      MINIO_ACCESS_KEY: ""
+      MINIO_SECRET_KEY: ""
+      MCP_TRANSPORT: http
+      MCP_DATABASE_URL: http://mcp-database:8001/mcp
+      MCP_STORAGE_URL: http://mcp-storage:8002/mcp
+      MCP_ANALYTICS_URL: http://mcp-analytics:8003/mcp
+      MCP_SHAREPOINT_URL: http://mcp-sharepoint:8005/mcp
+      MCP_ERP_URL: http://mcp-erp:8006/mcp
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:-dev-mcp-token}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      COMPANY_PROFILE: ${COMPANY_PROFILE:-novatel}   # ce bloc ne reprend pas app-env : le Critic et le superviseur en ont besoin
+    ports: ["${BACKEND_PORT:-8000}:8000"]
+    depends_on:
+      mcp-database: {condition: service_healthy}
+      mcp-storage: {condition: service_healthy}
+      mcp-analytics: {condition: service_healthy}
+      mcp-sharepoint: {condition: service_healthy}
+      mcp-erp: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  frontend:
+    <<: *app
+    command: ["streamlit", "run", "frontend/app.py", "--server.address", "0.0.0.0", "--server.port", "8501",
+              "--browser.gatherUsageStats", "false"]
+    environment:
+      <<: *app-env
+      SMARTDB_API_URL: http://backend:8000
+      ERP_API_URL: http://erp:8100          # explorateur ERP
+      NOVATEL_DATA_DIR: /data/novatel       # manifest.json et ground_truth (lecture seule)
+    ports: ["${FRONTEND_PORT:-8501}:8501"]
+    volumes: ["novatel_data:/data:ro"]
+    depends_on:
+      backend: {condition: service_healthy}
+      erp: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  miniodata:
+  novatel_data:
+  qdrant_data:
+
+networks:
+  rag: {}                 # réseau isolé de l'index vectoriel
+  default: {}
