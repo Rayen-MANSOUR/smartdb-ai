@@ -10,7 +10,7 @@ WORKDIR /app
 
 # Dépendances d'abord : cette couche n'est reconstruite que si pyproject.toml ou uv.lock changent.
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+RUN uv sync --locked --no-dev --no-install-project --no-cache
 
 COPY . .
 
