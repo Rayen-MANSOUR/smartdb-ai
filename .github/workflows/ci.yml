@@ -34,6 +34,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: astral-sh/setup-uv@v5
+        with:
+          prune-cache: false   # l'étape de nettoyage « uv cache prune --ci » échouait (code 2) en fin de job
 
       - name: Installer les dépendances
         run: uv sync --locked
@@ -96,9 +98,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Démarrer la pile
+      - name: Libérer de la place sur le runner
         run: |
-          docker compose up --build -d
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          docker system prune -af
+          df -h /
+
+      - name: Démarrer la pile
+        # Une seule construction : tous les services partagent l'image smartdb-ai:latest.
+        run: |
+          docker compose build backend
+          docker compose up -d --no-build
           for i in $(seq 1 120); do
             [ "$(docker compose ps backend --format '{{.Health}}')" = healthy ] && [ "$(docker compose ps frontend --format '{{.State}}')" = running ] && exit 0
             sleep 5
