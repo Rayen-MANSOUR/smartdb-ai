@@ -17,11 +17,11 @@ entreprise se branche en écrivant un *pack* de configuration, sans modifier le 
 **Assistant** : la réponse est accompagnée du nombre de chiffres vérifiés par le Critic, de l'agent et des sources utilisés, des
 références exactes et du détail des appels d'outils.
 
-![Assistant : réponse avec chiffres vérifiés, sources et références](docs/images/assistant.png)
+![Assistant : réponse avec chiffres vérifiés, sources et références](assistant.png)
 
 **Dashboard** : état des services (PostgreSQL, MinIO, ERP, API des agents) et volumes des quatre sources de NovaTel.
 
-![Dashboard : état des services et volumes des sources](docs/images/dashboard.png)
+![Dashboard : état des services et volumes des sources](dashboard.png)
 
 ## Ce que le projet met en œuvre
 
